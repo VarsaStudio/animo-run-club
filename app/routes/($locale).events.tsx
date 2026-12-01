@@ -38,6 +38,11 @@ const SPECIAL_EVENTS = [
     image: `${CDN_URL}/events.jpg`,
     href: 'https://www.eventbrite.com/e/animo-run-club-x-11937-fitness-present-jennys-halloween-shakeout-run-tickets-2003750473606?aff=erelpanelorg',
   },
+  {
+    key: 'thanksgiving',
+    image: `${CDN_URL}/events.jpg`,
+    href: 'https://www.eventbrite.com/e/animo-run-club-x-red-horse-market-thanksgiving-kick-off-runwalk-tickets-2004683487275',
+  },
 ] as const;
 
 // Hero collage photos: back, front, side.

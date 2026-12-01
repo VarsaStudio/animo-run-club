@@ -53,7 +53,7 @@
     "special": {
       "gala": {
         "badge": "Evento pasado",
-        "title": "Run Club Summer Gala & Fundraiser",
+        "title": "[Ánimo] Run Club Summer Gala & Fundraiser",
         "when": "14 de agosto · 6:30 – 8:30 PM",
         "text": "Una noche que reunió a la comunidad Ánimo para celebrar y recaudar fondos para el club.",
         "place": "Dirección privada · Sag Harbor",
@@ -62,11 +62,20 @@
       },
       "halloween": {
         "badge": "Especial",
-        "title": "Run Club x 11937 Fitness Present: Jenny's Halloween Shakeout Run",
+        "title": "[Ánimo] Run Club x 11937 Fitness Present: Jenny's Halloween Shakeout Run",
         "when": "30 de octubre · 5:30 – 7:30 PM",
         "text": "Una carrera de calentamiento festiva presentada por Ánimo Run Club y 11937 Fitness.",
         "place": "11937 Fitness Inc · 79 Newtown Lane, East Hampton, NY 11937",
         "options": "Ambiente fitness de Halloween",
+        "link": "VER EVENTO"
+      },
+      "thanksgiving": {
+        "badge": "Especial",
+        "title": "[Ánimo] Run Club x Red Horse Market: Carrera/Caminata de Inicio de Acción de Gracias",
+        "when": "22 de noviembre · 9:30 AM",
+        "text": "Una mañana de movimiento y comunidad en Southampton para arrancar la semana de Acción de Gracias, con café y cold brew GRATIS al final.",
+        "place": "Red Horse Market · 120 North Sea Road, Southampton, NY 11968",
+        "options": "Carrera de 3 millas o caminata de 2 millas por el pueblo",
         "link": "VER EVENTO"
       }
     },
@@ -235,5 +244,22 @@
     "scroll_left": "Desplazar a la izquierda",
     "scroll_right": "Desplazar a la derecha",
     "ref": "Ref. {{sku}}"
+  },
+  "collections": {
+    "title": "Colecciones",
+    "new_badge": "Nueva Colección",
+    "view_collection": "Ver Colección",
+    "swipe_to_explore": "Desliza para explorar • {{title}}",
+    "products_title": "Productos"
+  },
+  "collection_names": {
+    "frontpage": {
+      "title": "Productos Destacados"
+    }
+  },
+  "pagination": {
+    "loading": "Cargando...",
+    "load_previous": "Cargar anteriores",
+    "load_more": "Cargar más"
   }
 }

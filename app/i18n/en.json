@@ -53,7 +53,7 @@
     "special": {
       "gala": {
         "badge": "Past Event",
-        "title": "Run Club Summer Gala & Fundraiser",
+        "title": "[Ánimo] Run Club Summer Gala & Fundraiser",
         "when": "August 14 · 6:30 – 8:30 PM",
         "text": "An evening bringing the Ánimo community together to celebrate and raise funds for the club.",
         "place": "Private address · Sag Harbor",
@@ -62,11 +62,20 @@
       },
       "halloween": {
         "badge": "Special",
-        "title": "Run Club x 11937 Fitness Present: Jenny's Halloween Shakeout Run",
+        "title": "[Ánimo] Run Club x 11937 Fitness Present: Jenny's Halloween Shakeout Run",
         "when": "October 30 · 5:30 – 7:30 PM",
         "text": "A festive shakeout run presented by Ánimo Run Club and 11937 Fitness.",
         "place": "11937 Fitness Inc · 79 Newtown Lane, East Hampton, NY 11937",
         "options": "Halloween Fitness Vibes",
+        "link": "VIEW EVENT"
+      },
+      "thanksgiving": {
+        "badge": "Special",
+        "title": "[Ánimo] Run Club x Red Horse Market: Thanksgiving Kick-Off Run/Walk",
+        "when": "November 22 · 9:30 AM",
+        "text": "A Thanksgiving-week morning of movement and community in Southampton, with FREE coffee and cold brews after.",
+        "place": "Red Horse Market · 120 North Sea Road, Southampton, NY 11968",
+        "options": "3-mile run or 2-mile walk through town",
         "link": "VIEW EVENT"
       }
     },
@@ -235,5 +244,17 @@
     "scroll_left": "Scroll left",
     "scroll_right": "Scroll right",
     "ref": "Ref. {{sku}}"
+  },
+  "collections": {
+    "title": "Collections",
+    "new_badge": "New Collection",
+    "view_collection": "View Collection",
+    "swipe_to_explore": "Swipe to explore • {{title}}",
+    "products_title": "Products"
+  },
+  "pagination": {
+    "loading": "Loading...",
+    "load_previous": "Load previous",
+    "load_more": "Load more"
   }
 }

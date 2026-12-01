@@ -1408,7 +1408,7 @@ button.reset:hover:not(:has(> *)) {
   font-size: 0.95rem;
 }
 .events-grid-special {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   margin-bottom: 2rem;
 }
 .events-card {
@@ -1507,6 +1507,10 @@ button.reset:hover:not(:has(> *)) {
 }
 .events-card-special .events-card-text {
   color: #444;
+}
+/* Narrower cards with three per row: scale the title down to fit */
+.events-card-special .events-card-title {
+  font-size: 1.35rem;
 }
 .events-card-special .events-card-link {
   text-transform: uppercase;

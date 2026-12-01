@@ -1,5 +1,6 @@
 import type {Route} from './+types/collections.all';
 import {useLoaderData} from 'react-router';
+import {useTranslation} from 'react-i18next';
 import {getPaginationVariables, Image, Money} from '@shopify/hydrogen';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import {ProductItem} from '~/components/ProductItem';
@@ -49,10 +50,11 @@ function loadDeferredData({context}: Route.LoaderArgs) {
 
 export default function Collection() {
   const {products} = useLoaderData<typeof loader>();
+  const {t} = useTranslation();
 
   return (
     <div className="collection">
-      <h1>Products</h1>
+      <h1>{t('collections.products_title')}</h1>
       <PaginatedResourceSection<CollectionItemFragment>
         connection={products}
         resourcesClassName="products-grid"

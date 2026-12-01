@@ -1,5 +1,26 @@
 import {useLocation} from 'react-router';
+import {useTranslation} from 'react-i18next';
 import type {I18nBase} from '@shopify/hydrogen';
+
+/**
+ * Translates Shopify collection content on the frontend while the Storefront
+ * API only serves English (see SHOPIFY_SUPPORTED_LANGUAGES). Looks up
+ * `collection_names.<handle>.title|description` in the i18n files and falls
+ * back to the text Shopify returned when there is no translation.
+ */
+export function useCollectionText() {
+  const {t} = useTranslation();
+  return {
+    title: (collection: {handle: string; title: string}) =>
+      t(`collection_names.${collection.handle}.title`, {
+        defaultValue: collection.title,
+      }),
+    description: (collection: {handle: string; description?: string | null}) =>
+      t(`collection_names.${collection.handle}.description`, {
+        defaultValue: collection.description ?? '',
+      }),
+  };
+}
 
 export interface I18nLocale extends I18nBase {
   pathPrefix: string;
