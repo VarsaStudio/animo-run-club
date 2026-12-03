@@ -41,7 +41,7 @@ export function getLaunchLockResponse(
       status: 302,
       headers: {
         Location: url.pathname + url.search,
-        'Set-Cookie': `${PREVIEW_COOKIE}=${encodeURIComponent(token)}; Max-Age=${maxAge}; Path=/; HttpOnly; Secure; SameSite=Lax`,
+        'Set-Cookie': `${PREVIEW_COOKIE}=${encodeURIComponent(token)}; Max-Age=${maxAge}; Path=/; HttpOnly; SameSite=Lax`,
         'Cache-Control': 'private, no-store',
       },
     });

@@ -3,8 +3,7 @@ import {data, redirect, useFetcher} from 'react-router';
 import type {Route} from './+types/countdown';
 import {LAUNCH_AT, isLocked} from '~/lib/launch';
 import {subscribeToNewsletter} from '~/lib/newsletter.server';
-import aileron400 from '~/assets/fonts/aileron-400.woff2?url';
-import aileron700 from '~/assets/fonts/aileron-700.woff2?url';
+import {FONT} from '~/lib/fonts';
 
 const DROP_LABEL = '12.12.2026';
 
@@ -26,15 +25,6 @@ export const meta: Route.MetaFunction = () => {
     {name: 'twitter:image', content: image},
   ];
 };
-
-export const links: Route.LinksFunction = () =>
-  [aileron400, aileron700].map((href) => ({
-    rel: 'preload',
-    as: 'font',
-    type: 'font/woff2',
-    crossOrigin: 'anonymous',
-    href,
-  }));
 
 export function loader() {
   if (!isLocked()) throw redirect('/');
@@ -59,7 +49,6 @@ export async function action({request, context}: Route.ActionArgs) {
   return data<ActionResponse>({error: result.error}, {status: result.status});
 }
 
-const FONT = 'Aileron, Arial, sans-serif';
 const EASE = 'cubic-bezier(.65,0,.35,1)';
 // The min() caps only kick in below 400px wide, where the row would overflow.
 const DIGIT_STYLE: CSSProperties = {
@@ -173,21 +162,6 @@ export default function Countdown({loaderData}: Route.ComponentProps) {
         fontFamily: FONT,
       }}
     >
-      {/* Set as HTML: React escapes the quotes in style text when rendering on the server */}
-      <style
-        dangerouslySetInnerHTML={{
-          __html: [
-            [400, aileron400],
-            [700, aileron700],
-          ]
-            .map(
-              ([weight, url]) =>
-                `@font-face{font-family:"Aileron";font-weight:${weight};font-display:block;src:url(${url}) format("woff2");}`,
-            )
-            .join(''),
-        }}
-      />
-
       <header
         style={{
           display: 'flex',
