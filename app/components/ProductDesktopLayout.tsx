@@ -7,6 +7,7 @@ import {ProductGalleryStack} from '~/components/ProductGallery';
 import {ProductLinks} from '~/components/ProductLinks';
 import {ProductPrice} from '~/components/ProductPrice';
 import {ProductRecommendations} from '~/components/ProductRecommendations';
+import {useCollectionText} from '~/lib/i18n';
 import type {ProductLayoutProps} from '~/lib/product';
 
 const SIDEBAR = 'self-start border-black/10 px-8 pt-10 pb-16';
@@ -29,6 +30,7 @@ export function ProductDesktopLayout({
 }: ProductLayoutProps) {
   const {t} = useTranslation();
   const collection = product.collections.nodes[0];
+  const collectionText = useCollectionText();
 
   return (
     <div className="hidden lg:block">
@@ -50,7 +52,7 @@ export function ProductDesktopLayout({
           </h1>
           {collection && (
             <div className="text-sm text-black/50 tracking-widest uppercase mb-6">
-              {collection.title}
+              {collectionText.title(collection)}
             </div>
           )}
           <ProductDescription html={product.descriptionHtml} className="mb-10" />
