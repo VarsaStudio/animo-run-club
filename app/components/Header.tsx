@@ -58,7 +58,12 @@ export function Header({
         <SearchToggle />
       </div>
 
-      <NavLink prefetch="intent" to={`${localePrefix}/`} className="header-brand" end>
+      <NavLink
+        prefetch="intent"
+        to={`${localePrefix}/`}
+        className="header-brand"
+        end
+      >
         <svg
           viewBox="0 0 900 206.25"
           style={{height: '48px', width: 'auto'}}
@@ -140,7 +145,9 @@ export function HeaderMenu({
             ? new URL(item.url).pathname
             : item.url;
         if (pathname === '/' || pathname === '') return null;
-        const url = pathname.startsWith('/') ? `${localePrefix}${pathname}` : pathname;
+        const url = pathname.startsWith('/')
+          ? `${localePrefix}${pathname}`
+          : pathname;
         return (
           <NavLink
             className="header-menu-item"
@@ -214,7 +221,11 @@ function SearchToggle() {
 function AccountLink({isLoggedIn}: Pick<HeaderProps, 'isLoggedIn'>) {
   const localePrefix = useLocalePrefix();
   return (
-    <NavLink prefetch="intent" to={`${localePrefix}/account`} className="header-icon-btn">
+    <NavLink
+      prefetch="intent"
+      to={`${localePrefix}/account`}
+      className="header-icon-btn"
+    >
       <Suspense
         fallback={
           <svg

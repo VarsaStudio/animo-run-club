@@ -1,6 +1,14 @@
+import {useState} from 'react';
+import {useFetcher, useLoaderData} from 'react-router';
 import {useTranslation} from 'react-i18next';
 import {useScrollReveal} from '~/lib/useScrollReveal';
 import type {Route} from './+types/events';
+
+// "Now" is read once on the server so the server render and hydration
+// show the same list of events.
+export async function loader() {
+  return {now: Date.now()};
+}
 
 export const meta: Route.MetaFunction = () => {
   return [
@@ -23,25 +31,30 @@ const SOCIAL_EVENTS = [
     key: 'social',
     heading: 'social_heading',
     badge: 'social_badge',
-    image: `${CDN_URL}/run.jpg`,
+    image: `${CDN_URL}/running.jpg`,
   },
 ] as const;
 
+// `endsAt`: when the event finishes (ISO 8601 with the New York offset:
+// -04:00 in summer, -05:00 in winter). The card is hidden after that time.
 const SPECIAL_EVENTS = [
   {
     key: 'gala',
     image: `${CDN_URL}/gala.jpg`,
     href: 'https://www.eventbrite.com/e/animo-run-club-summer-gala-fundraiser-tickets-1996355341567?aff=oddtdtcreator',
+    endsAt: '2026-08-14T20:30:00-04:00',
   },
   {
     key: 'halloween',
     image: `${CDN_URL}/events.jpg`,
     href: 'https://www.eventbrite.com/e/animo-run-club-x-11937-fitness-present-jennys-halloween-shakeout-run-tickets-2003750473606?aff=erelpanelorg',
+    endsAt: '2026-10-30T19:30:00-04:00',
   },
   {
     key: 'thanksgiving',
     image: `${CDN_URL}/events.jpg`,
     href: 'https://www.eventbrite.com/e/animo-run-club-x-red-horse-market-thanksgiving-kick-off-runwalk-tickets-2004683487275',
+    endsAt: '2026-11-22T11:30:00-05:00',
   },
 ] as const;
 
@@ -165,9 +178,65 @@ function EventCard({
   );
 }
 
+function ComingSoon() {
+  const {t} = useTranslation();
+  const [showForm, setShowForm] = useState(false);
+  const newsletter = useFetcher<{success?: boolean; error?: string}>();
+
+  return (
+    <section className="events-empty" data-reveal>
+      <h3 className="events-empty-title">{t('events.empty_title')}</h3>
+      <p className="events-empty-text">{t('events.empty_text')}</p>
+
+      {newsletter.data?.success ? (
+        <p className="events-empty-thanks">{t('events.notify_thanks')}</p>
+      ) : showForm ? (
+        <newsletter.Form
+          method="post"
+          action="/newsletter/subscribe"
+          className="events-empty-form"
+        >
+          <input
+            type="email"
+            name="email"
+            required
+            aria-label={t('events.notify_placeholder')}
+            pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
+            placeholder={t('events.notify_placeholder')}
+            className="events-empty-input"
+          />
+          <button
+            type="submit"
+            className="events-empty-button"
+            disabled={newsletter.state === 'submitting'}
+          >
+            {t('events.notify_submit')}
+          </button>
+          {newsletter.data?.error && (
+            <p className="events-empty-error">{newsletter.data.error}</p>
+          )}
+        </newsletter.Form>
+      ) : (
+        <button
+          type="button"
+          className="events-empty-button"
+          onClick={() => setShowForm(true)}
+        >
+          {t('events.notify_cta')}
+        </button>
+      )}
+    </section>
+  );
+}
+
 export default function EventsPage() {
   const {t} = useTranslation();
+  const {now} = useLoaderData<typeof loader>();
   useScrollReveal();
+
+  const upcomingSpecialEvents = SPECIAL_EVENTS.filter(
+    (e) => new Date(e.endsAt).getTime() > now,
+  );
 
   return (
     <div className="events-page">
@@ -210,29 +279,37 @@ export default function EventsPage() {
         ))}
       </section>
 
-      <h2 className="events-title events-title-secondary" data-reveal>
+      <h2
+        className="events-title events-title-secondary"
+        id="special-events"
+        data-reveal
+      >
         {t('events.special_title')}
       </h2>
 
-      <section className="events-grid events-grid-special">
-        {SPECIAL_EVENTS.map((e, i) => (
-          <EventCard
-            key={e.key}
-            delay={i * 120}
-            heading={t('events.special_heading')}
-            badge={t(`events.special.${e.key}.badge`)}
-            image={e.image}
-            href={e.href}
-            variant="special"
-            title={t(`events.special.${e.key}.title`)}
-            when={t(`events.special.${e.key}.when`)}
-            text={t(`events.special.${e.key}.text`)}
-            meetingPoint={t(`events.special.${e.key}.place`)}
-            options={t(`events.special.${e.key}.options`)}
-            linkLabel={t(`events.special.${e.key}.link`)}
-          />
-        ))}
-      </section>
+      {upcomingSpecialEvents.length > 0 ? (
+        <section className="events-grid events-grid-special">
+          {upcomingSpecialEvents.map((e, i) => (
+            <EventCard
+              key={e.key}
+              delay={i * 120}
+              heading={t('events.special_heading')}
+              badge={t(`events.special.${e.key}.badge`)}
+              image={e.image}
+              href={e.href}
+              variant="special"
+              title={t(`events.special.${e.key}.title`)}
+              when={t(`events.special.${e.key}.when`)}
+              text={t(`events.special.${e.key}.text`)}
+              meetingPoint={t(`events.special.${e.key}.place`)}
+              options={t(`events.special.${e.key}.options`)}
+              linkLabel={t(`events.special.${e.key}.link`)}
+            />
+          ))}
+        </section>
+      ) : (
+        <ComingSoon />
+      )}
 
       <section className="events-intro">
         <div className="events-slogan" data-reveal>

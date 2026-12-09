@@ -23,9 +23,17 @@
     "home": "Inicio",
     "collections": "Colecciones",
     "events": "Carreras",
+    "collabs": "Collabs",
     "open_menu": "Abrir menú",
     "search": "Buscar",
     "cart": "Carrito ({{count}} artículos)"
+  },
+  "collabs": {
+    "title": "COLLABS",
+    "intro": "Más allá de nuestros kilómetros semanales, nos encanta unir fuerzas con creadores, negocios locales y marcas que se mueven con propósito. Descubre las sesiones especiales, eventos de recuperación y lanzamientos exclusivos que nacen de nuestras colaboraciones. Cada alianza busca elevar la carrera y celebrar a nuestra gente en",
+    "club_name": "[ÁNIMO] RUN CLUB",
+    "cta": "DESCUBRE LAS COLABORACIONES",
+    "partners_label": "Nuestros aliados"
   },
   "events": {
     "title": "CARRERAS Y CAMINATAS SOCIALES",
@@ -79,7 +87,13 @@
         "link": "VER EVENTO"
       }
     },
-    "special_title": "EVENTOS ESPECIALES"
+    "special_title": "EVENTOS ESPECIALES",
+    "empty_title": "Próximamente",
+    "empty_text": "Nuevos eventos están en camino. ¡Mantente atento!",
+    "notify_cta": "Avísame",
+    "notify_placeholder": "Tu correo",
+    "notify_submit": "Suscribirme",
+    "notify_thanks": "¡Gracias! Te avisaremos cuando haya nuevos eventos."
   },
   "page_layout": {
     "cart_heading": "CARRITO",

@@ -1258,6 +1258,72 @@ button.reset:hover:not(:has(> *)) {
 .events-title-secondary {
   margin-top: 3rem;
 }
+.events-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1rem 1.5rem 3rem;
+  color: #000;
+}
+.events-empty-title {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.events-empty-text {
+  margin: 0.75rem 0 1.75rem;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 300;
+}
+.events-empty-button {
+  padding: 0.6rem 1.5rem;
+  background: transparent;
+  color: #000;
+  border: 1px solid #000;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 200ms ease,
+    color 200ms ease;
+}
+.events-empty-button:hover:not(:disabled) {
+  background: #000;
+  color: #fff;
+}
+.events-empty-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.events-empty-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.events-empty-input {
+  min-width: 16rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #000;
+  border-radius: 0.25rem;
+  font-size: 0.9rem;
+}
+.events-empty-error {
+  flex-basis: 100%;
+  margin: 0.25rem 0 0;
+  color: #b91c1c;
+  font-size: 0.85rem;
+}
+.events-empty-thanks {
+  font-weight: 500;
+}
 .events-hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1741,6 +1807,161 @@ button.reset:hover:not(:has(> *)) {
 
     .events-card-link:hover {
       transform: scale(1.06);
+    }
+  }
+}
+
+
+/* Collabs page */
+.collabs-page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 2rem;
+}
+.collabs-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+.collabs-hero-text {
+  text-align: center;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+.collabs-title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  margin-bottom: 1.1rem;
+}
+.collabs-intro {
+  font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+  line-height: 1.5;
+}
+.collabs-club {
+  display: block;
+  margin-top: 0.25rem;
+  font-weight: 800;
+}
+.collabs-cta {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.8rem 2rem;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+.collabs-cta:hover {
+  text-decoration: none;
+}
+.collabs-logos-wrap {
+  position: relative;
+}
+/* Staggered 2-column wall: right column sits lower, like a collage */
+.collabs-logos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.75rem;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.collabs-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 8.5rem;
+  padding: 0.25rem;
+}
+.collabs-logo:nth-child(even) {
+  margin-top: 3.5rem;
+}
+.collabs-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+@media (max-width: 768px) {
+  .collabs-page {
+    padding-top: 1rem;
+  }
+  .collabs-hero {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .collabs-logo {
+    height: 6rem;
+  }
+  .collabs-logo:nth-child(even) {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes collabs-pop {
+    from {
+      opacity: 0;
+      transform: translateY(36px) scale(0.85) rotate(-4deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .collabs-title,
+  .collabs-intro,
+  .collabs-cta {
+    animation: fade-up 800ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .collabs-title {
+    animation-delay: 80ms;
+  }
+  .collabs-intro {
+    animation-delay: 240ms;
+  }
+  .collabs-cta {
+    animation-delay: 420ms;
+  }
+
+  /* Logos pop in one by one, then float at different rhythms */
+  .collabs-logo {
+    animation:
+      collabs-pop 900ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards,
+      float 5s ease-in-out infinite;
+    animation-delay:
+      calc(300ms + var(--i, 0) * 160ms),
+      calc(1.3s + var(--i, 0) * 0.7s);
+  }
+  .collabs-logo img {
+    transition:
+      transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      filter 350ms ease;
+  }
+
+  .collabs-cta {
+    transition:
+      transform 250ms ease,
+      box-shadow 250ms ease;
+  }
+
+  @media (hover: hover) {
+    .collabs-logo:hover img {
+      transform: scale(1.1) rotate(-2deg);
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.15));
+    }
+    .collabs-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
+    }
+    .collabs-cta:active {
+      transform: translateY(0) scale(0.97);
     }
   }
 }

@@ -23,9 +23,17 @@
     "home": "Home",
     "collections": "Collections",
     "events": "Races",
+    "collabs": "Collabs",
     "open_menu": "Open menu",
     "search": "Search",
     "cart": "Cart ({{count}} items)"
+  },
+  "collabs": {
+    "title": "COLLABS",
+    "intro": "Beyond our weekly miles, we love teaming up with creators, local businesses, and brands that move with purpose. Discover the special sessions, recovery events, and exclusive drops born from our collaborations. Every partnership is about elevating the run and celebrating our people at",
+    "club_name": "[ÁNIMO] RUN CLUB",
+    "cta": "DISCOVER COLLABORATIONS",
+    "partners_label": "Our partners"
   },
   "events": {
     "title": "SOCIAL RUNS & WALKS",
@@ -79,7 +87,13 @@
         "link": "VIEW EVENT"
       }
     },
-    "special_title": "SPECIAL EVENTS"
+    "special_title": "SPECIAL EVENTS",
+    "empty_title": "Coming Soon",
+    "empty_text": "New events are on the way. Stay tuned!",
+    "notify_cta": "Notify me",
+    "notify_placeholder": "Your email",
+    "notify_submit": "Subscribe",
+    "notify_thanks": "Thanks! We'll let you know when new events drop."
   },
   "page_layout": {
     "cart_heading": "CART",

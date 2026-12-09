@@ -119,7 +119,7 @@ export function Footer({className = ''}: {className?: string}) {
               {/* </Link> */}
               {/* Instagram */}
               <Link
-                to="/"
+                to="https://www.instagram.com/animorunclub/"
                 aria-label="Instagram"
                 className="hover:opacity-70 transition-opacity"
               >
