@@ -1,4 +1,4 @@
-import {COUNTDOWN_PATH, LAUNCH_AT, isLocked} from '~/lib/launch';
+import {COUNTDOWN_PATH, getLaunchAt, isLocked} from '~/lib/launch';
 
 /** Holds the preview token for team members who need to see the site early. */
 const PREVIEW_COOKIE = 'launch_preview';
@@ -29,14 +29,15 @@ export function getLaunchLockResponse(
   request: Request,
   env: Env,
 ): Response | null {
-  if (!isLocked()) return null;
+  const launchAt = getLaunchAt(env);
+  if (!isLocked(launchAt)) return null;
 
   const url = new URL(request.url);
   const token = env.LAUNCH_PREVIEW_TOKEN;
 
   if (token && url.searchParams.get('preview') === token) {
     url.searchParams.delete('preview');
-    const maxAge = Math.ceil((LAUNCH_AT - Date.now()) / 1000);
+    const maxAge = Math.ceil((launchAt - Date.now()) / 1000);
     return new Response(null, {
       status: 302,
       headers: {
