@@ -1,6 +1,7 @@
 import {useLocation} from 'react-router';
 import {useTranslation} from 'react-i18next';
 import type {I18nBase} from '@shopify/hydrogen';
+import i18n from '~/i18n/config';
 
 /**
  * Translates Shopify collection content on the frontend while the Storefront
@@ -92,6 +93,15 @@ export function languageFromPath(pathname: string): LanguageCode {
     (language) => language.prefix && language.prefix.slice(1) === firstSegment,
   );
   return match?.code ?? 'en';
+}
+
+/**
+ * A translator for route `meta` functions, which can't use hooks. It picks the
+ * language from the URL being rendered, so titles match the page's language
+ * even before i18next has switched on a client-side navigation.
+ */
+export function metaT(location: {pathname: string}) {
+  return i18n.getFixedT(languageFromPath(location.pathname));
 }
 
 /** `pathname` in another language: its locale prefix swapped for that language's. */

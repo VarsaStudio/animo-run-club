@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {useFetcher, useLoaderData} from 'react-router';
 import {useTranslation} from 'react-i18next';
 import {useScrollReveal} from '~/lib/useScrollReveal';
+import {metaT} from '~/lib/i18n';
 import type {Route} from './+types/events';
 
 // "Now" is read once on the server so the server render and hydration
@@ -10,14 +11,11 @@ export async function loader() {
   return {now: Date.now()};
 }
 
-export const meta: Route.MetaFunction = () => {
+export const meta: Route.MetaFunction = ({location}) => {
+  const t = metaT(location);
   return [
-    {title: 'Upcoming Events | Animo Run Club'},
-    {
-      name: 'description',
-      content:
-        'Weekly social runs & walks, upcoming races and special events with Ánimo Run Club.',
-    },
+    {title: t('meta.events_title')},
+    {name: 'description', content: t('meta.events_description')},
   ];
 };
 
@@ -213,7 +211,9 @@ function ComingSoon() {
             {t('events.notify_submit')}
           </button>
           {newsletter.data?.error && (
-            <p className="events-empty-error">{newsletter.data.error}</p>
+            <p className="events-empty-error">
+              {t(`newsletter.errors.${newsletter.data.error}`)}
+            </p>
           )}
         </newsletter.Form>
       ) : (

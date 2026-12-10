@@ -1,5 +1,6 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {useFetcher} from 'react-router';
+import {useTranslation} from 'react-i18next';
 
 const COOKIE_NAME = 'popup_drop_seen';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 365 days
@@ -27,6 +28,7 @@ export function DropAnnouncementPopup({
   open: boolean;
   onClose: () => void;
 }) {
+  const {t} = useTranslation();
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const newsletter = useFetcher<{success?: boolean; error?: string}>();
@@ -101,7 +103,7 @@ export function DropAnnouncementPopup({
       >
         <img
           src="https://cdn.shopify.com/s/files/1/0670/7930/7470/files/ANIMO_HYDRANGEA_ALCHEMY_SS26_COLLECTION_9.png?v=1780199047"
-          alt="Upcoming drop preview"
+          alt={t('drop_popup.image_alt')}
           className="aspect-video sm:aspect-4/3 w-full object-cover -mt-1"
         />
 
@@ -111,17 +113,15 @@ export function DropAnnouncementPopup({
             id="drop-popup-heading"
             className="text-xl font-bold tracking-wide uppercase mb-2"
           >
-            Something big is dropping soon
+            {t('drop_popup.title')}
           </h2>
           <p className="text-sm text-gray-600 mb-6 sm:pb-5">
-            {/* Edit this line when the date / product name is confirmed */}
-            Stay tuned — details coming soon.
+            {/* Edit drop_popup.text in app/i18n when the date / product name is confirmed */}
+            {t('drop_popup.text')}
           </p>
 
           {subscribed ? (
-            <p className="text-sm font-medium">
-              Thanks for subscribing! We&apos;ll keep you posted.
-            </p>
+            <p className="text-sm font-medium">{t('drop_popup.thanks')}</p>
           ) : (
             <newsletter.Form
               method="post"
@@ -138,8 +138,8 @@ export function DropAnnouncementPopup({
                     name="email"
                     required
                     pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
-                    title="Please enter a valid email address"
-                    placeholder="Insert your e-mail address *"
+                    title={t('common.invalid_email_title')}
+                    placeholder={t('common.email_placeholder')}
                     onChange={(e) => setEmailValid(EMAIL_PATTERN.test(e.target.value))}
                     className="drop-popup-email-input w-full bg-transparent text-sm placeholder:text-gray-500"
                   />
@@ -153,12 +153,12 @@ export function DropAnnouncementPopup({
                       : 'bg-transparent text-gray-400 border-gray-300'
                   }`}
                 >
-                  Notify Me
+                  {t('drop_popup.notify_me')}
                 </button>
               </div>
               {newsletter.data?.error && (
                 <p className="text-sm text-red-600 mt-2">
-                  {newsletter.data.error}
+                  {t(`newsletter.errors.${newsletter.data.error}`)}
                 </p>
               )}
             </newsletter.Form>
@@ -169,7 +169,7 @@ export function DropAnnouncementPopup({
         <button
           type="button"
           onClick={dismiss}
-          aria-label="Close"
+          aria-label={t('common.close')}
           className="absolute top-3 right-3 p-1 text-neutral-600 hover:text-black transition-colors"
         >
           <svg

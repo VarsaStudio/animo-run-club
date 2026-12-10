@@ -1,4 +1,5 @@
 import {Money} from '@shopify/hydrogen';
+import {useTranslation} from 'react-i18next';
 import type {MoneyV2} from '@shopify/hydrogen/storefront-api-types';
 
 export function ProductPrice({
@@ -10,8 +11,9 @@ export function ProductPrice({
   compareAtPrice?: MoneyV2 | null;
   className?: string;
 }) {
+  const {t} = useTranslation();
   return (
-    <div aria-label="Price" className={className} role="group">
+    <div aria-label={t('common.price')} className={className} role="group">
       {compareAtPrice ? (
         <div className="flex items-baseline gap-2">
           {price ? <Money data={price} /> : null}

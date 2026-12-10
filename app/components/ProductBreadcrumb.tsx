@@ -17,7 +17,7 @@ export function ProductBreadcrumb({
 
   return (
     <nav
-      aria-label="Breadcrumb"
+      aria-label={t('common.breadcrumb')}
       className={`flex items-center uppercase text-black/40 ${className}`}
     >
       <Link

@@ -146,7 +146,15 @@
     "subject_other": "Otro",
     "message": "Mensaje",
     "sending": "Enviando...",
-    "send_message": "Enviar Mensaje"
+    "send_message": "Enviar Mensaje",
+    "errors": {
+      "verification_required": "Por favor completa la verificación.",
+      "verification_failed": "La verificación falló. Inténtalo de nuevo.",
+      "required_fields": "Todos los campos son obligatorios.",
+      "invalid_email": "Introduce una dirección de e-mail válida.",
+      "invalid_subject": "Selecciona un asunto válido.",
+      "send_failed": "No se pudo enviar tu mensaje. Inténtalo de nuevo."
+    }
   },
   "about": {
     "page_title": "Sobre Nosotros | Animo Run Club",
@@ -275,5 +283,746 @@
     "loading": "Cargando...",
     "load_previous": "Cargar anteriores",
     "load_more": "Cargar más"
+  },
+  "common": {
+    "close": "Cerrar",
+    "loading": "Cargando...",
+    "price": "Precio",
+    "breadcrumb": "Ruta de navegación",
+    "navigation_menu": "Menú de navegación",
+    "invalid_email_title": "Introduce una dirección de e-mail válida",
+    "email_placeholder": "Introduce tu dirección de e-mail *",
+    "subscribe": "Suscribirse"
+  },
+  "meta": {
+    "home_title": "Ánimo | Inicio",
+    "home_og_title": "Ánimo | Ropa deportiva de alto rendimiento",
+    "home_description": "Construida sobre comunidad, espíritu y movimiento: ropa deportiva de alto rendimiento para cada corredor.",
+    "events_title": "Próximos eventos | Animo Run Club",
+    "events_description": "Carreras y caminatas sociales semanales, próximas carreras y eventos especiales con Ánimo Run Club.",
+    "collabs_title": "Collabs | Animo Run Club",
+    "collabs_description": "Sesiones especiales, eventos de recuperación y lanzamientos exclusivos que nacen de las colaboraciones de Ánimo Run Club con creadores, negocios locales y marcas.",
+    "collection_title": "Ánimo | Colección {{title}}",
+    "cart_title": "Ánimo | Carrito",
+    "search_title": "Ánimo | Buscar",
+    "blogs_title": "Ánimo | Blogs"
+  },
+  "home": {
+    "background_video": "Video de fondo",
+    "recommended_products": "Productos recomendados"
+  },
+  "drop_popup": {
+    "image_alt": "Vista previa del próximo lanzamiento",
+    "title": "Algo grande se acerca",
+    "text": "Mantente atento: pronto daremos más detalles.",
+    "thanks": "¡Gracias por suscribirte! Te mantendremos al tanto.",
+    "notify_me": "Avísame"
+  },
+  "newsletter": {
+    "title": "Suscríbete a nuestro boletín",
+    "intro": "Entérate de los últimos lanzamientos, eventos e historias de Ánimo Run Club.",
+    "thanks": "¡Gracias por suscribirte! Estaremos en contacto.",
+    "errors": {
+      "invalid_email": "Introduce una dirección de e-mail válida.",
+      "generic": "Algo salió mal. Inténtalo de nuevo."
+    }
+  },
+  "cart": {
+    "title": "Carrito",
+    "page_aria": "Página del carrito",
+    "drawer_aria": "Panel del carrito",
+    "line_items": "Artículos",
+    "line_items_with": "Artículos incluidos con {{title}}",
+    "empty": "Parece que aún no has añadido nada. ¡Empecemos!",
+    "continue_shopping": "Seguir comprando →",
+    "quantity": "Cantidad: {{quantity}}",
+    "decrease_quantity": "Disminuir cantidad",
+    "increase_quantity": "Aumentar cantidad",
+    "remove": "Eliminar",
+    "totals": "Totales",
+    "subtotal": "Subtotal",
+    "discounts": "Descuentos",
+    "remove_discount": "Eliminar descuento",
+    "discount_code": "Código de descuento",
+    "apply": "Aplicar",
+    "apply_discount": "Aplicar código de descuento",
+    "gift_cards": "Tarjetas de regalo",
+    "applied_gift_cards": "Tarjeta(s) de regalo aplicada(s)",
+    "gift_card_code": "Código de tarjeta de regalo",
+    "apply_gift_card": "Aplicar código de tarjeta de regalo",
+    "remove_gift_card": "Eliminar la tarjeta de regalo que termina en {{lastCharacters}}",
+    "checkout": "Continuar al pago →"
+  },
+  "search": {
+    "title": "Buscar",
+    "placeholder": "Buscar…",
+    "submit": "Buscar",
+    "articles": "Artículos",
+    "pages": "Páginas",
+    "products": "Productos",
+    "collections": "Colecciones",
+    "load_previous": "↑ Cargar anteriores",
+    "load_more": "Cargar más ↓",
+    "no_results": "Sin resultados, intenta con otra búsqueda.",
+    "no_results_for": "No se encontraron resultados para <term>{{term}}</term>"
+  },
+  "policies": {
+    "title": "Políticas",
+    "back": "← Volver a Políticas"
+  },
+  "blogs": {
+    "title": "Blogs"
+  },
+  "account": {
+    "welcome_name": "Bienvenido/a, {{name}}",
+    "welcome": "Bienvenido/a a tu cuenta.",
+    "details": "Detalles de la cuenta",
+    "orders": "Pedidos",
+    "profile": "Perfil",
+    "addresses": "Direcciones",
+    "sign_out": "Cerrar sesión",
+    "profile_title": "Mi perfil",
+    "personal_information": "Información personal",
+    "first_name": "Nombre",
+    "last_name": "Apellido",
+    "update": "Actualizar",
+    "updating": "Actualizando",
+    "create_address": "Crear dirección",
+    "no_addresses": "No tienes direcciones guardadas.",
+    "existing_addresses": "Direcciones guardadas",
+    "create": "Crear",
+    "creating": "Creando",
+    "save": "Guardar",
+    "saving": "Guardando",
+    "delete": "Eliminar",
+    "deleting": "Eliminando",
+    "company": "Empresa",
+    "address1_label": "Dirección",
+    "address1": "Dirección (línea 1)",
+    "address2": "Dirección (línea 2)",
+    "city": "Ciudad",
+    "state": "Estado / Provincia",
+    "zip": "Código postal",
+    "country_code": "Código de país",
+    "country": "País",
+    "phone": "Teléfono",
+    "phone_number": "Número de teléfono",
+    "set_default_address": "Establecer como dirección predeterminada",
+    "search_orders": "Buscar pedidos",
+    "filter_orders": "Filtrar pedidos",
+    "order_number_placeholder": "Pedido #",
+    "order_number": "Número de pedido",
+    "confirmation_number_placeholder": "Confirmación #",
+    "confirmation_number": "Número de confirmación",
+    "search": "Buscar",
+    "searching": "Buscando",
+    "clear": "Limpiar",
+    "no_orders_match": "No se encontraron pedidos que coincidan con tu búsqueda.",
+    "clear_filters": "Limpiar filtros →",
+    "no_orders": "Aún no has realizado ningún pedido.",
+    "start_shopping": "Empezar a comprar →",
+    "confirmation": "Confirmación: {{number}}",
+    "view_order": "Ver pedido →",
+    "order_title": "Pedido {{name}}",
+    "placed_on": "Realizado el {{date}}",
+    "product": "Producto",
+    "price": "Precio",
+    "quantity": "Cantidad",
+    "total": "Total",
+    "discounts": "Descuentos",
+    "subtotal": "Subtotal",
+    "tax": "Impuestos",
+    "percent_off": "-{{percent}}% DE DESCUENTO",
+    "shipping_address": "Dirección de envío",
+    "no_shipping_address": "No hay dirección de envío definida",
+    "status": "Estado",
+    "view_order_status": "Ver estado del pedido →"
+  },
+  "legal": {
+    "email_label": "Correo electrónico",
+    "table_name": "NOMBRE DE LA COOKIE",
+    "table_provider": "PROVEEDOR",
+    "table_purpose": "FINALIDAD",
+    "table_duration": "DURACIÓN"
+  },
+  "privacy_policy": {
+    "page_title": "Política de Privacidad | Ánimo Run Club",
+    "title": "POLÍTICA DE PRIVACIDAD",
+    "last_updated": "Última actualización: 1 de enero de 2025",
+    "sections": [
+      {
+        "title": "1. INTRODUCCIÓN",
+        "content": [
+          {
+            "p": "Ánimo Run Club (\"Ánimo\", \"nosotros\" o \"nuestro\") se compromete a proteger tu información personal y tu derecho a la privacidad. Esta Política de Privacidad explica cómo recopilamos, usamos, divulgamos y protegemos tu información cuando visitas nuestro sitio web, compras nuestros productos o interactúas con nosotros de cualquier otra forma."
+          },
+          {
+            "p": "Lee esta política con atención. Si no estás de acuerdo con sus términos, deja de utilizar nuestro sitio."
+          }
+        ]
+      },
+      {
+        "title": "2. RESPONSABLE DEL TRATAMIENTO",
+        "content": [
+          {
+            "p": "El responsable del tratamiento de tu información personal es Ánimo Run Club. Puedes contactarnos en:"
+          },
+          {
+            "contact": "Página de contacto"
+          }
+        ]
+      },
+      {
+        "title": "3. INFORMACIÓN QUE RECOPILAMOS",
+        "content": [
+          {
+            "p": "Podemos recopilar las siguientes categorías de información personal:"
+          },
+          {
+            "sub": "Información que nos proporcionas directamente",
+            "content": [
+              {
+                "ul": [
+                  "Nombre, correo electrónico, número de teléfono y dirección postal",
+                  "Credenciales de la cuenta (usuario y contraseña)",
+                  "Información de facturación y pago (procesada de forma segura por nuestros proveedores de pago)",
+                  "Historial de pedidos y registros de compra",
+                  "Comunicaciones que nos envías, incluidas las solicitudes de soporte",
+                  "Preferencias de newsletter y marketing"
+                ]
+              }
+            ]
+          },
+          {
+            "sub": "Información recopilada automáticamente",
+            "content": [
+              {
+                "ul": [
+                  "Dirección IP, tipo de navegador y sistema operativo",
+                  "Páginas visitadas, tiempo de permanencia en ellas y URL de referencia",
+                  "Identificadores del dispositivo y datos de cookies",
+                  "Datos de geolocalización (a nivel de país/región)"
+                ]
+              }
+            ]
+          },
+          {
+            "sub": "Información de terceros",
+            "content": [
+              {
+                "ul": [
+                  "Plataformas de redes sociales, cuando conectas tu cuenta o interactúas con nuestras páginas",
+                  "Socios de analítica y publicidad",
+                  "Servicios de prevención de fraude y verificación de identidad"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "4. CÓMO USAMOS TU INFORMACIÓN",
+        "content": [
+          {
+            "p": "Usamos la información que recopilamos para los siguientes fines:"
+          },
+          {
+            "ul": [
+              "Procesar y completar tus pedidos",
+              "Gestionar tu cuenta y brindarte atención al cliente",
+              "Enviar confirmaciones de pedidos, actualizaciones de envío y notificaciones del servicio",
+              "Enviar comunicaciones de marketing y newsletters, cuando hayas dado tu consentimiento o cuando la ley lo permita",
+              "Personalizar tu experiencia de navegación y compra",
+              "Mejorar nuestro sitio web, productos y servicios",
+              "Detectar y prevenir fraudes o actividades no autorizadas",
+              "Cumplir con obligaciones legales"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "5. BASE LEGAL DEL TRATAMIENTO",
+        "content": [
+          {
+            "p": "Cuando así lo exija la normativa de protección de datos (incluido el RGPD), tratamos tu información personal con base en los siguientes fundamentos legales:"
+          },
+          {
+            "ul": [
+              "<b>Ejecución de un contrato</b>: para completar pedidos y gestionar tu cuenta",
+              "<b>Interés legítimo</b>: para mejorar nuestros servicios, prevenir fraudes y comunicarnos con clientes existentes",
+              "<b>Consentimiento</b>: para comunicaciones de marketing y cookies no esenciales",
+              "<b>Obligación legal</b>: cuando lo exija la ley aplicable"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "6. COOKIES Y TECNOLOGÍAS DE SEGUIMIENTO",
+        "content": [
+          {
+            "p": "Utilizamos cookies y tecnologías de seguimiento similares para mejorar tu experiencia en nuestro sitio web. Las cookies son pequeños archivos de datos que se guardan en tu dispositivo."
+          },
+          {
+            "sub": "Tipos de cookies que utilizamos",
+            "content": [
+              {
+                "ul": [
+                  "<b>Cookies estrictamente necesarias</b>: imprescindibles para que el sitio funcione (por ejemplo, el carrito de compra o la sesión iniciada)",
+                  "<b>Cookies de analítica</b>: nos ayudan a entender cómo usan los visitantes nuestro sitio",
+                  "<b>Cookies de marketing</b>: se usan para mostrar publicidad relevante",
+                  "<b>Cookies de preferencias</b>: recuerdan tu configuración y tus elecciones"
+                ]
+              }
+            ]
+          },
+          {
+            "p": "Puedes gestionar tus preferencias de cookies en cualquier momento desde el enlace de Configuración de Cookies en el pie de página."
+          }
+        ]
+      },
+      {
+        "title": "7. CÓMO COMPARTIMOS TU INFORMACIÓN",
+        "content": [
+          {
+            "p": "No vendemos tu información personal. Podemos compartirla con las siguientes categorías de terceros:"
+          },
+          {
+            "ul": [
+              "<b>Proveedores de servicios</b>: empresas de envío, procesadores de pago, plataformas de correo electrónico y proveedores de infraestructura tecnológica que tratan datos en nuestro nombre",
+              "<b>Socios de analítica</b>: para ayudarnos a analizar el uso del sitio web y mejorar nuestros servicios",
+              "<b>Redes publicitarias</b>: para mostrarte anuncios relevantes, cuando lo hayas consentido",
+              "<b>Autoridades</b>: cuando lo exija la ley o para proteger nuestros derechos legales",
+              "<b>Transferencias empresariales</b>: en caso de fusión, adquisición o venta de activos, en cuyo caso tus datos podrían transferirse como parte de los activos de la empresa"
+            ]
+          },
+          {
+            "p": "Todos los proveedores externos están obligados por contrato a tratar tus datos de forma segura y únicamente para los fines que indiquemos."
+          }
+        ]
+      },
+      {
+        "title": "8. TRANSFERENCIAS INTERNACIONALES DE DATOS",
+        "content": [
+          {
+            "p": "Tu información puede transferirse y tratarse en países distintos de tu país de residencia. Cuando sea necesario, aplicamos las garantías adecuadas (como las Cláusulas Contractuales Tipo) para asegurar que tus datos estén protegidos conforme a la ley aplicable."
+          }
+        ]
+      },
+      {
+        "title": "9. CONSERVACIÓN DE LOS DATOS",
+        "content": [
+          {
+            "p": "Conservamos tu información personal durante el tiempo necesario para cumplir los fines descritos en esta política, incluido el cumplimiento de requisitos legales, contables o de información. En concreto:"
+          },
+          {
+            "ul": [
+              "La información de la cuenta se conserva mientras la cuenta esté activa y hasta 5 años después",
+              "Los registros de pedidos se conservan al menos 7 años por motivos fiscales y legales",
+              "Las preferencias de marketing se conservan hasta que te des de baja o solicites su eliminación",
+              "Los datos de cookies se conservan según el periodo de caducidad de cada cookie"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "10. TUS DERECHOS",
+        "content": [
+          {
+            "p": "Según tu ubicación, puedes tener los siguientes derechos sobre tu información personal:"
+          },
+          {
+            "ul": [
+              "<b>Acceso</b>: solicitar una copia de los datos personales que tenemos sobre ti",
+              "<b>Rectificación</b>: solicitar que se corrijan los datos inexactos o incompletos",
+              "<b>Supresión</b>: solicitar la eliminación de tus datos personales (\"derecho al olvido\")",
+              "<b>Limitación</b>: solicitar que limitemos la forma en que tratamos tus datos",
+              "<b>Portabilidad</b>: recibir tus datos en un formato estructurado y legible por máquina",
+              "<b>Oposición</b>: oponerte al tratamiento basado en el interés legítimo o con fines de marketing directo",
+              "<b>Retirar el consentimiento</b>: cuando el tratamiento se base en tu consentimiento, puedes retirarlo en cualquier momento"
+            ]
+          },
+          {
+            "p": "Para ejercer cualquiera de estos derechos, escríbenos a <email>info@animorunclub.com</email>. Responderemos dentro del plazo que exija la ley aplicable."
+          }
+        ]
+      },
+      {
+        "title": "11. DERECHOS DE PRIVACIDAD EN CALIFORNIA (CCPA/CPRA)",
+        "content": [
+          {
+            "p": "Si resides en California, tienes derechos adicionales conforme a la Ley de Privacidad del Consumidor de California (CCPA) y la Ley de Derechos de Privacidad de California (CPRA):"
+          },
+          {
+            "ul": [
+              "El derecho a saber qué información personal recopilamos, usamos y divulgamos",
+              "El derecho a eliminar tu información personal",
+              "El derecho a corregir información personal inexacta",
+              "El derecho a excluirte de la venta o el intercambio de tu información personal para publicidad conductual entre contextos",
+              "El derecho a no ser discriminado por ejercer tus derechos de privacidad",
+              "El derecho a limitar el uso de información personal sensible"
+            ]
+          },
+          {
+            "p": "Para enviar una solicitud conforme a la CCPA, escríbenos a <email>info@animorunclub.com</email> o usa el enlace \"No vender ni compartir mi información personal\" en el pie de página de nuestro sitio web."
+          }
+        ]
+      },
+      {
+        "title": "12. SEGURIDAD",
+        "content": [
+          {
+            "p": "Aplicamos medidas técnicas y organizativas adecuadas para proteger tu información personal frente a accesos, alteraciones, divulgaciones o destrucciones no autorizadas. Entre ellas se incluyen el cifrado de los datos en tránsito (TLS/SSL), controles de acceso y revisiones de seguridad periódicas."
+          },
+          {
+            "p": "Aunque nos esforzamos por usar medios comercialmente aceptables para proteger tus datos, ningún método de transmisión por internet ni de almacenamiento electrónico es 100 % seguro. No podemos garantizar una seguridad absoluta."
+          }
+        ]
+      },
+      {
+        "title": "13. PRIVACIDAD DE LOS MENORES",
+        "content": [
+          {
+            "p": "Nuestro sitio web y nuestros servicios no están dirigidos a menores de 16 años. No recopilamos intencionadamente información personal de menores. Si crees que hemos recopilado información de un menor sin darnos cuenta, contáctanos de inmediato para que podamos eliminarla."
+          }
+        ]
+      },
+      {
+        "title": "14. ENLACES A SITIOS DE TERCEROS",
+        "content": [
+          {
+            "p": "Nuestro sitio web puede contener enlaces a sitios web de terceros. No somos responsables de las prácticas de privacidad de esos sitios y te recomendamos leer sus políticas de privacidad antes de proporcionar cualquier información personal."
+          }
+        ]
+      },
+      {
+        "title": "15. CAMBIOS EN ESTA POLÍTICA",
+        "content": [
+          {
+            "p": "Podemos actualizar esta Política de Privacidad periódicamente. Cuando lo hagamos, modificaremos la fecha de \"Última actualización\" que aparece al inicio de esta página. Si los cambios son importantes, te lo notificaremos de forma más visible (por ejemplo, por correo electrónico o con un aviso en nuestro sitio web). Si sigues usando nuestros servicios después de que los cambios entren en vigor, se entenderá que aceptas la política actualizada."
+          }
+        ]
+      },
+      {
+        "title": "16. CONTACTO",
+        "content": [
+          {
+            "p": "Si tienes preguntas, inquietudes o solicitudes sobre esta Política de Privacidad o sobre nuestras prácticas de tratamiento de datos, contáctanos:"
+          },
+          {
+            "contact": "Formulario de contacto"
+          },
+          {
+            "p": "Si te encuentras en el Espacio Económico Europeo, también tienes derecho a presentar una reclamación ante tu autoridad local de protección de datos."
+          }
+        ]
+      }
+    ]
+  },
+  "cookie_policy": {
+    "page_title": "Política de Cookies | Ánimo Run Club",
+    "title": "POLÍTICA DE COOKIES",
+    "last_updated": "Última actualización: 1 de enero de 2025",
+    "sections": [
+      {
+        "title": "1. INTRODUCCIÓN",
+        "content": [
+          {
+            "p": "Ánimo Run Club (\"Ánimo\", \"nosotros\" o \"nuestro\") utiliza cookies y tecnologías de seguimiento similares cuando visitas nuestro sitio web. Esta Política de Cookies explica qué son las cookies, qué tipos utilizamos, por qué las usamos y cómo puedes controlarlas."
+          },
+          {
+            "p": "Esta política debe leerse junto con nuestra <privacyLink>Política de Privacidad</privacyLink>, que ofrece información más amplia sobre cómo recopilamos y tratamos tus datos personales."
+          }
+        ]
+      },
+      {
+        "title": "2. ¿QUÉ SON LAS COOKIES?",
+        "content": [
+          {
+            "p": "Las cookies son pequeños archivos de texto que se guardan en tu dispositivo (computadora, tablet o teléfono móvil) cuando visitas un sitio web. Permiten que el sitio reconozca tu dispositivo, recuerde tus preferencias y mejore tu experiencia con el tiempo."
+          },
+          {
+            "p": "Entre las tecnologías similares se incluyen las balizas web (pequeñas imágenes transparentes integradas en páginas o correos electrónicos), los píxeles, el almacenamiento local y el almacenamiento de sesión. En esta política nos referimos a todas estas tecnologías en conjunto como \"cookies\"."
+          },
+          {
+            "p": "Las cookies pueden ser:"
+          },
+          {
+            "ul": [
+              "<b>Cookies de sesión</b>: cookies temporales que caducan al cerrar el navegador",
+              "<b>Cookies persistentes</b>: cookies que permanecen en tu dispositivo durante un periodo determinado o hasta que las eliminas",
+              "<b>Cookies propias</b>: las establece directamente Ánimo Run Club",
+              "<b>Cookies de terceros</b>: las establecen servicios externos que utilizamos (por ejemplo, proveedores de analítica o publicidad)"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "3. CATEGORÍAS DE COOKIES QUE UTILIZAMOS",
+        "content": [
+          {
+            "sub": "3.1 Cookies estrictamente necesarias",
+            "content": [
+              {
+                "p": "Estas cookies son imprescindibles para que el sitio web funcione y no se pueden desactivar. Normalmente se establecen en respuesta a acciones que realizas, como iniciar sesión, añadir productos al carrito o rellenar formularios. Sin estas cookies, nuestro sitio web no puede funcionar correctamente."
+              },
+              {
+                "table": [
+                  {
+                    "name": "_session_id",
+                    "provider": "animorunclub.com",
+                    "purpose": "Mantiene el estado de tu sesión entre páginas",
+                    "duration": "Sesión"
+                  },
+                  {
+                    "name": "cart",
+                    "provider": "animorunclub.com",
+                    "purpose": "Guarda el contenido de tu carrito de compra",
+                    "duration": "2 semanas"
+                  },
+                  {
+                    "name": "_secure_session_id",
+                    "provider": "animorunclub.com",
+                    "purpose": "Mantiene un token de sesión seguro para usuarios autenticados",
+                    "duration": "Sesión"
+                  },
+                  {
+                    "name": "secure_customer_sig",
+                    "provider": "animorunclub.com",
+                    "purpose": "Autentica a los clientes con sesión iniciada",
+                    "duration": "20 años"
+                  },
+                  {
+                    "name": "storefront_digest",
+                    "provider": "animorunclub.com",
+                    "purpose": "Identifica si el visitante tiene acceso a una tienda protegida con contraseña",
+                    "duration": "Persistente"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sub": "3.2 Cookies de analítica y rendimiento",
+            "content": [
+              {
+                "p": "Estas cookies recopilan información sobre cómo usan los visitantes nuestro sitio web, por ejemplo, qué páginas se visitan con más frecuencia y si aparecen mensajes de error. Los datos son agregados y anónimos. Usamos esta información para mejorar el funcionamiento del sitio."
+              },
+              {
+                "table": [
+                  {
+                    "name": "_ga",
+                    "provider": "Google Analytics",
+                    "purpose": "Distingue a usuarios únicos asignándoles un número generado aleatoriamente",
+                    "duration": "2 años"
+                  },
+                  {
+                    "name": "_ga_*",
+                    "provider": "Google Analytics",
+                    "purpose": "Guarda y cuenta las páginas vistas de una propiedad específica",
+                    "duration": "2 años"
+                  },
+                  {
+                    "name": "_gid",
+                    "provider": "Google Analytics",
+                    "purpose": "Distingue a los usuarios; caduca a las 24 horas",
+                    "duration": "24 horas"
+                  },
+                  {
+                    "name": "_gat",
+                    "provider": "Google Analytics",
+                    "purpose": "Limita la frecuencia de solicitudes a Google Analytics",
+                    "duration": "1 minuto"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sub": "3.3 Cookies funcionales y de preferencias",
+            "content": [
+              {
+                "p": "Estas cookies permiten que nuestro sitio web recuerde las elecciones que haces (como tu idioma, país o moneda) y te ofrezca funciones mejoradas y personalizadas. Pueden establecerlas nosotros o proveedores externos cuyos servicios hemos añadido a nuestras páginas."
+              },
+              {
+                "table": [
+                  {
+                    "name": "localization",
+                    "provider": "animorunclub.com",
+                    "purpose": "Guarda el país y el idioma que has seleccionado",
+                    "duration": "1 año"
+                  },
+                  {
+                    "name": "currency",
+                    "provider": "animorunclub.com",
+                    "purpose": "Guarda la moneda que has seleccionado",
+                    "duration": "1 año"
+                  },
+                  {
+                    "name": "recently_viewed_products",
+                    "provider": "animorunclub.com",
+                    "purpose": "Guarda los productos que has visto para la sección \"Vistos recientemente\"",
+                    "duration": "2 semanas"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sub": "3.4 Cookies de marketing y segmentación",
+            "content": [
+              {
+                "p": "Estas cookies las establecemos nosotros y nuestros socios publicitarios para crear un perfil de tus intereses y mostrarte anuncios relevantes en otros sitios web. Registran tus visitas en distintos sitios y reconocen tu dispositivo. Desactivarlas no hará que dejes de ver anuncios, pero es posible que los anuncios que veas sean menos relevantes para ti."
+              },
+              {
+                "table": [
+                  {
+                    "name": "_fbp",
+                    "provider": "Meta (Facebook)",
+                    "purpose": "Meta la utiliza para mostrar, medir y mejorar la relevancia de los anuncios",
+                    "duration": "3 meses"
+                  },
+                  {
+                    "name": "_fbc",
+                    "provider": "Meta (Facebook)",
+                    "purpose": "Guarda los datos de atribución del último clic en un anuncio de Facebook",
+                    "duration": "2 años"
+                  },
+                  {
+                    "name": "IDE",
+                    "provider": "Google (DoubleClick)",
+                    "purpose": "Se usa para mostrar anuncios de Google según tu navegación en sitios que usan servicios de Google",
+                    "duration": "13 meses"
+                  },
+                  {
+                    "name": "_tt_enable_cookie / _ttp",
+                    "provider": "TikTok",
+                    "purpose": "Mide la eficacia de los anuncios y permite el retargeting publicitario en TikTok",
+                    "duration": "13 meses"
+                  }
+                ]
+              },
+              {
+                "p": "Estas cookies requieren tu consentimiento previo. Puedes cambiar tus preferencias en cualquier momento desde nuestra herramienta de Configuración de Cookies."
+              }
+            ]
+          },
+          {
+            "sub": "3.5 Cookies de redes sociales",
+            "content": [
+              {
+                "p": "Nuestro sitio web incluye funciones de plataformas de redes sociales (como Instagram, TikTok y Spotify). Estas plataformas pueden establecer cookies para que puedas compartir contenido o interactuar con sus funciones. No controlamos estas cookies; consulta la política de privacidad y de cookies de cada plataforma."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "4. CÓMO USAMOS LOS DATOS DE LAS COOKIES",
+        "content": [
+          {
+            "p": "Los datos recopilados mediante cookies pueden usarse para:"
+          },
+          {
+            "ul": [
+              "Garantizar que el sitio web funcione de forma correcta y segura",
+              "Recordar tus preferencias y tu configuración entre visitas",
+              "Entender cómo interactúas con nuestro sitio web para poder mejorarlo",
+              "Medir la eficacia de nuestras campañas de marketing",
+              "Mostrarte contenido personalizado y anuncios relevantes",
+              "Prevenir actividades fraudulentas"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "5. TUS OPCIONES Y CÓMO GESTIONAR LAS COOKIES",
+        "content": [
+          {
+            "sub": "5.1 Herramienta de Configuración de Cookies",
+            "content": [
+              {
+                "p": "La primera vez que visites nuestro sitio web verás un aviso de consentimiento de cookies. Puedes aceptar todas las cookies, rechazar las no esenciales o personalizar tus preferencias por categoría. Puedes cambiar tus elecciones en cualquier momento haciendo clic en el enlace \"Configuración de Cookies\" del pie de página."
+              }
+            ]
+          },
+          {
+            "sub": "5.2 Configuración del navegador",
+            "content": [
+              {
+                "p": "La mayoría de los navegadores te permiten controlar las cookies desde su configuración. Normalmente encontrarás estas opciones en el apartado \"Privacidad\" o \"Seguridad\" de las preferencias del navegador. Entre las acciones habituales se incluyen:"
+              },
+              {
+                "ul": [
+                  "Ver las cookies guardadas actualmente en tu dispositivo",
+                  "Bloquear todas las cookies o algunas en concreto",
+                  "Eliminar cookies en cualquier momento",
+                  "Configurar el navegador para que te avise cuando se instale una cookie"
+                ]
+              },
+              {
+                "p": "Ten en cuenta que bloquear ciertas cookies puede afectar al funcionamiento de nuestro sitio web, por ejemplo, a la posibilidad de añadir productos al carrito o de iniciar sesión en tu cuenta."
+              }
+            ]
+          },
+          {
+            "sub": "5.3 Herramientas de exclusión de terceros",
+            "content": [
+              {
+                "p": "Puedes excluirte de la publicidad basada en intereses a través de estos recursos:"
+              },
+              {
+                "ul": [
+                  "<b>Google:</b> gestiona tus preferencias de anuncios en adssettings.google.com",
+                  "<b>Meta (Facebook/Instagram):</b> gestiona tus preferencias de anuncios en la configuración de tu cuenta de Facebook",
+                  "<b>Digital Advertising Alliance (DAA):</b> optout.aboutads.info",
+                  "<b>Network Advertising Initiative (NAI):</b> optout.networkadvertising.org"
+                ]
+              }
+            ]
+          },
+          {
+            "sub": "5.4 Do Not Track (No rastrear)",
+            "content": [
+              {
+                "p": "Algunos navegadores incluyen una función \"Do Not Track\" (DNT) que indica a los sitios web que no deseas que se rastree tu actividad de navegación. Actualmente no existe un estándar universalmente aceptado para responder a las señales DNT, y por ahora no respondemos a ellas. Puedes usar nuestra herramienta de Configuración de Cookies para ejercer tus elecciones."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "6. COOKIES Y DATOS PERSONALES",
+        "content": [
+          {
+            "p": "Algunas de las cookies que utilizamos pueden estar asociadas a datos personales (por ejemplo, si has iniciado sesión en tu cuenta de Ánimo). En esos casos, el tratamiento de esos datos personales se rige por nuestra <privacyLink>Política de Privacidad</privacyLink>."
+          },
+          {
+            "p": "Los datos de cookies anónimos o agregados que no permiten identificarte no se consideran datos personales y se usan únicamente con fines analíticos y operativos."
+          }
+        ]
+      },
+      {
+        "title": "7. ACTUALIZACIONES DE ESTA POLÍTICA",
+        "content": [
+          {
+            "p": "Podemos actualizar esta Política de Cookies periódicamente para reflejar cambios en las cookies que utilizamos, nuevos requisitos legales o mejoras en nuestro sitio web. Cuando hagamos cambios importantes, actualizaremos la fecha de \"Última actualización\" al inicio de esta página y, si es necesario, mostraremos un nuevo aviso de consentimiento."
+          },
+          {
+            "p": "Te recomendamos revisar esta política periódicamente para mantenerte informado."
+          }
+        ]
+      },
+      {
+        "title": "8. CONTACTO",
+        "content": [
+          {
+            "p": "Si tienes alguna pregunta sobre el uso que hacemos de las cookies o sobre esta Política de Cookies, contáctanos:"
+          },
+          {
+            "contact": "Formulario de contacto"
+          }
+        ]
+      }
+    ]
   }
 }

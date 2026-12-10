@@ -271,12 +271,13 @@ function AccountIcon() {
 
 function CartBadge({count}: {count: number}) {
   const {open} = useAside();
+  const {t} = useTranslation();
   const {publish, shop, cart, prevCart} = useAnalytics();
 
   return (
     <button
       className="header-icon-btn reset header-cart-btn"
-      aria-label={`Cart (${count} items)`}
+      aria-label={t('header.cart', {count})}
       onClick={(e) => {
         e.preventDefault();
         open('cart');

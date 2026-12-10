@@ -1,5 +1,6 @@
 import {useOptimisticCart} from '@shopify/hydrogen';
 import {Link} from 'react-router';
+import {useTranslation} from 'react-i18next';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import {useAside} from '~/components/Aside';
 import {useLocalePrefix} from '~/lib/i18n';
@@ -41,6 +42,7 @@ export function CartMain({layout, cart: originalCart}: CartMainProps) {
   // The useOptimisticCart hook applies pending actions to the cart
   // so the user immediately sees feedback when they modify the cart.
   const cart = useOptimisticCart(originalCart);
+  const {t} = useTranslation();
 
   const linesCount = Boolean(cart?.lines?.nodes?.length || 0);
   const withDiscount =
@@ -55,12 +57,12 @@ export function CartMain({layout, cart: originalCart}: CartMainProps) {
   return (
     <section
       className={className}
-      aria-label={layout === 'page' ? 'Cart page' : 'Cart drawer'}
+      aria-label={layout === 'page' ? t('cart.page_aria') : t('cart.drawer_aria')}
     >
       <CartEmpty hidden={linesCount} layout={layout} />
       <div className="cart-details">
         <p id="cart-lines" className="sr-only">
-          Line items
+          {t('cart.line_items')}
         </p>
         <div className="cart-lines">
           <ul aria-labelledby="cart-lines">
@@ -97,16 +99,14 @@ function CartEmpty({
 }) {
   const {close} = useAside();
   const localePrefix = useLocalePrefix();
+  const {t} = useTranslation();
   return (
     <div hidden={hidden}>
       <br />
-      <p>
-        Looks like you haven&rsquo;t added anything yet, let&rsquo;s get you
-        started!
-      </p>
+      <p>{t('cart.empty')}</p>
       <br />
       <Link to={`${localePrefix}/collections`} onClick={close} prefetch="viewport">
-        Continue shopping →
+        {t('cart.continue_shopping')}
       </Link>
     </div>
   );

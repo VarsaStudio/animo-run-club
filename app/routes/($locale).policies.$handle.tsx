@@ -1,5 +1,6 @@
 import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/policies.$handle';
+import {useTranslation} from 'react-i18next';
 import {useLocalePrefix} from '~/lib/i18n';
 import {type Shop} from '@shopify/hydrogen/storefront-api-types';
 
@@ -45,13 +46,14 @@ export async function loader({params, context}: Route.LoaderArgs) {
 export default function Policy() {
   const {policy} = useLoaderData<typeof loader>();
   const localePrefix = useLocalePrefix();
+  const {t} = useTranslation();
 
   return (
     <div className="policy">
       <br />
       <br />
       <div>
-        <Link to={`${localePrefix}/policies`}>← Back to Policies</Link>
+        <Link to={`${localePrefix}/policies`}>{t('policies.back')}</Link>
       </div>
       <br />
       <h1>{policy.title}</h1>

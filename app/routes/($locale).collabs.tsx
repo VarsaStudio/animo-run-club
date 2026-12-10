@@ -1,16 +1,13 @@
 import {Link} from 'react-router';
 import {useTranslation} from 'react-i18next';
-import {useLocalePrefix} from '~/lib/i18n';
+import {metaT, useLocalePrefix} from '~/lib/i18n';
 import type {Route} from './+types/collabs';
 
-export const meta: Route.MetaFunction = () => {
+export const meta: Route.MetaFunction = ({location}) => {
+  const t = metaT(location);
   return [
-    {title: 'Collabs | Animo Run Club'},
-    {
-      name: 'description',
-      content:
-        'Special sessions, recovery events and exclusive drops born from the collaborations of Ánimo Run Club with creators, local businesses and brands.',
-    },
+    {title: t('meta.collabs_title')},
+    {name: 'description', content: t('meta.collabs_description')},
   ];
 };
 

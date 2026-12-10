@@ -1,20 +1,14 @@
 import {useTranslation} from 'react-i18next';
 import type {Route} from './+types/pages.about';
+import {metaT} from '~/lib/i18n';
 
-export const meta: Route.MetaFunction = () => {
+export const meta: Route.MetaFunction = ({location}) => {
+  const t = metaT(location);
   return [
-    {title: 'About Us | Animo Run Club'},
-    {
-      name: 'description',
-      content:
-        'A safe and inclusive community celebrating movement, gratitude, and shared effort — more than miles, we build spirit and well-being.',
-    },
-    {property: 'og:title', content: 'Ánimo | Performance Apparel'},
-    {
-      property: 'og:description',
-      content:
-        'A safe and inclusive community celebrating movement, gratitude, and shared effort — more than miles, we build spirit and well-being.',
-    },
+    {title: t('about.page_title')},
+    {name: 'description', content: t('about.page_description')},
+    {property: 'og:title', content: t('meta.home_og_title')},
+    {property: 'og:description', content: t('about.page_description')},
     {
       property: 'og:image',
       content:
@@ -22,12 +16,8 @@ export const meta: Route.MetaFunction = () => {
     },
     {property: 'og:type', content: 'website'},
     {name: 'twitter:card', content: 'summary_large_image'},
-    {name: 'twitter:title', content: 'Ánimo | Performance Apparel'},
-    {
-      name: 'twitter:description',
-      content:
-        'A safe and inclusive community celebrating movement, gratitude, and shared effort — more than miles, we build spirit and well-being.',
-    },
+    {name: 'twitter:title', content: t('meta.home_og_title')},
+    {name: 'twitter:description', content: t('about.page_description')},
     {
       name: 'twitter:image',
       content:

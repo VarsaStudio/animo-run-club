@@ -12,6 +12,7 @@ import {
   useLocation,
 } from 'react-router';
 import {useEffect} from 'react';
+import {useTranslation} from 'react-i18next';
 import type {Route} from './+types/root';
 import favicon from '~/assets/favicon.svg';
 import {HEADER_QUERY} from '~/lib/fragments';
@@ -220,6 +221,7 @@ export default function App() {
 
 export function ErrorBoundary() {
   const error = useRouteError();
+  const {t} = useTranslation();
   let errorMessage = 'Unknown error';
   let errorStatus = 500;
 
@@ -232,7 +234,7 @@ export function ErrorBoundary() {
 
   return (
     <div className="route-error">
-      <h1>Oops</h1>
+      <h1>{t('error.title')}</h1>
       <h2>{errorStatus}</h2>
       {errorMessage && (
         <fieldset>

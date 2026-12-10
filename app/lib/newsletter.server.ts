@@ -21,9 +21,15 @@ const CUSTOMER_CREATE_MUTATION = `#graphql
   }
 ` as const;
 
+/**
+ * Error codes, not messages: the page shows them through i18n
+ * (`newsletter.errors.<code>`) so they appear in the visitor's language.
+ */
+export type NewsletterError = 'invalid_email' | 'generic';
+
 export type NewsletterResult =
   | {success: true; error?: never; status?: never}
-  | {success?: never; error: string; status: number};
+  | {success?: never; error: NewsletterError; status: number};
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -38,7 +44,7 @@ export async function subscribeToNewsletter(
   const email = String(rawEmail || '').trim();
 
   if (!email || !EMAIL_PATTERN.test(email)) {
-    return {error: 'Please enter a valid email address.', status: 400};
+    return {error: 'invalid_email', status: 400};
   }
 
   // Generate a random password since Storefront API requires one for customerCreate.
@@ -71,13 +77,14 @@ export async function subscribeToNewsletter(
       return {success: true};
     }
 
-    // Any other validation error — surface a friendly message.
-    return {
-      error:
-        userErrors[0]?.message || 'Something went wrong. Please try again.',
-      status: 400,
-    };
+    // Any other validation error: Shopify's own message is English-only, so
+    // log it and show a translated one instead.
+    console.error('Newsletter signup failed:', userErrors);
+    const isEmailError = userErrors.some(
+      (e: {field?: string[] | null}) => e.field?.includes('email'),
+    );
+    return {error: isEmailError ? 'invalid_email' : 'generic', status: 400};
   } catch {
-    return {error: 'Something went wrong. Please try again.', status: 500};
+    return {error: 'generic', status: 500};
   }
 }

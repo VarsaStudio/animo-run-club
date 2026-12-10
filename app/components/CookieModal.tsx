@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react';
+import {createPortal} from 'react-dom';
 import {useTranslation} from 'react-i18next';
 
 type CookiePreferences = {
@@ -44,7 +45,8 @@ export function CookieModal({isOpen, onClose}: CookieModalProps) {
 
   const {t} = useTranslation();
 
-  if (!isOpen) return null;
+  // The modal only opens on user interaction, so `document` exists here.
+  if (!isOpen || typeof document === 'undefined') return null;
 
   const toggle = (key: keyof CookiePreferences, value: boolean) => {
     setPrefs((p) => ({...p, [key]: value}));
@@ -69,9 +71,12 @@ export function CookieModal({isOpen, onClose}: CookieModalProps) {
     onClose();
   };
 
-  return (
+  // Portal to <body> with an inline z-index so the fixed site header
+  // (z-index: 100) can never sit on top of the modal.
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center"
+      className="fixed inset-0 flex items-end sm:items-center justify-center sm:p-4"
+      style={{zIndex: 1000}}
       role="dialog"
       aria-modal="true"
       aria-labelledby="cookie-modal-title"
@@ -84,9 +89,9 @@ export function CookieModal({isOpen, onClose}: CookieModalProps) {
       />
 
       {/* Modal */}
-      <div className="relative bg-white w-full sm:max-w-lg mx-auto sm:mx-4 max-h-[90vh] overflow-y-auto shadow-xl">
+      <div className="relative bg-white w-full sm:max-w-lg mx-auto max-h-[90vh] max-h-[90dvh] flex flex-col shadow-xl">
         {/* Header */}
-        <div className="flex items-start justify-between px-6 pt-6 pb-4">
+        <div className="flex-shrink-0 flex items-start justify-between px-6 pt-6 pb-4 border-b border-gray-200">
           <h2
             id="cookie-modal-title"
             className="text-base font-semibold tracking-wide"
@@ -109,7 +114,7 @@ export function CookieModal({isOpen, onClose}: CookieModalProps) {
           </button>
         </div>
 
-        <div className="px-6 pb-6 space-y-5">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-5 space-y-5">
           {/* Strictly necessary */}
           <div>
             <p className="text-sm font-semibold mb-2">
@@ -160,7 +165,7 @@ export function CookieModal({isOpen, onClose}: CookieModalProps) {
         </div>
 
         {/* Action buttons */}
-        <div className="grid grid-cols-3 border-t border-gray-200">
+        <div className="flex-shrink-0 grid grid-cols-3 border-t border-gray-200">
           <button
             onClick={handleSave}
             className="py-4 text-xs font-semibold tracking-wide bg-black text-white hover:bg-gray-800 transition-colors"
@@ -181,7 +186,8 @@ export function CookieModal({isOpen, onClose}: CookieModalProps) {
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

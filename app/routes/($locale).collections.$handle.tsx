@@ -5,10 +5,17 @@ import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 import {ProductItem} from '~/components/ProductItem';
 import type {ProductItemFragment} from 'storefrontapi.generated';
-import {useCollectionText} from '~/lib/i18n';
+import {metaT, useCollectionText} from '~/lib/i18n';
 
-export const meta: Route.MetaFunction = ({data}) => {
-  return [{title: `Ánimo | ${data?.collection.title ?? ''} Collection`}];
+export const meta: Route.MetaFunction = ({data, location}) => {
+  const t = metaT(location);
+  const collection = data?.collection;
+  const title = collection
+    ? t(`collection_names.${collection.handle}.title`, {
+        defaultValue: collection.title,
+      })
+    : '';
+  return [{title: t('meta.collection_title', {title})}];
 };
 
 export async function loader(args: Route.LoaderArgs) {

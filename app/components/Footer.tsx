@@ -56,14 +56,14 @@ export function Footer({className = ''}: {className?: string}) {
                     name="email"
                     required
                     pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
-                    title="Please enter a valid email address"
+                    title={t('common.invalid_email_title')}
                     placeholder={t('footer.newsletter_placeholder')}
                     className="flex-1 bg-transparent text-sm outline-none focus:outline-none focus:ring-0 placeholder:text-gray-500"
                   />
                   <button
                     type="submit"
                     disabled={newsletter.state === 'submitting'}
-                    aria-label="Subscribe"
+                    aria-label={t('common.subscribe')}
                     className="ml-2 disabled:opacity-50"
                   >
                     <svg
@@ -82,7 +82,9 @@ export function Footer({className = ''}: {className?: string}) {
                   </button>
                 </div>
                 {newsletterError && (
-                  <p className="text-sm text-red-600 mt-2">{newsletterError}</p>
+                  <p className="text-sm text-red-600 mt-2">
+                    {t(`newsletter.errors.${newsletterError}`)}
+                  </p>
                 )}
               </newsletter.Form>
             )}
