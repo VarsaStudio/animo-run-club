@@ -74,6 +74,7 @@ export function ProductDesktopLayout({
           <ProductForm
             productOptions={productOptions}
             selectedVariant={selectedVariant}
+            preorderDate={product.preorderDate?.value}
           />
 
           <ProductLinks className="pt-6 mt-8" />

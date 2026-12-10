@@ -1134,6 +1134,7 @@ button.reset:hover:not(:has(> *)) {
 }
 
 .product-item-image {
+  position: relative;
   aspect-ratio: 4 / 5;
   display: flex;
   align-items: center;

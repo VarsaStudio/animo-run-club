@@ -72,7 +72,10 @@ export function ProductMobileLayout({
                   <ProductOptions productOptions={productOptions} />
                 </div>
               </div>
-              <ProductAddToCart selectedVariant={selectedVariant} />
+              <ProductAddToCart
+                selectedVariant={selectedVariant}
+                preorderDate={product.preorderDate?.value}
+              />
             </>
           )}
         >

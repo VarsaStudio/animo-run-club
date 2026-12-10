@@ -6,6 +6,7 @@ import {Link} from 'react-router';
 import {useTranslation} from 'react-i18next';
 import {ProductPrice} from './ProductPrice';
 import {useAside} from './Aside';
+import {PREORDER_ATTRIBUTE_KEY, usePreorderText} from '~/lib/preorder';
 import type {
   CartApiQueryFragment,
   CartLineFragment,
@@ -35,6 +36,11 @@ export function CartLineItem({
   const {t} = useTranslation();
   const lineItemChildren = childrenMap[id];
   const childrenLabelId = `cart-line-children-${id}`;
+  // Shown in the page's language from the current date
+  const preorderText = usePreorderText(product.preorderDate?.value);
+  const isPreorder =
+    !line.isOptimistic &&
+    line.attributes?.some(({key}) => key === PREORDER_ATTRIBUTE_KEY);
 
   return (
     <li key={id} className="cart-line">
@@ -64,6 +70,11 @@ export function CartLineItem({
               <strong>{product.title}</strong>
             </p>
           </Link>
+          {isPreorder && (
+            <p>
+              <small>{preorderText}</small>
+            </p>
+          )}
           <ProductPrice price={line?.cost?.totalAmount} />
           <ul>
             {selectedOptions.map((option) => (

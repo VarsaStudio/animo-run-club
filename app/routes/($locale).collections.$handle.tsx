@@ -131,6 +131,15 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
         ...MoneyProductItem
       }
     }
+    variants(first: 25) {
+      nodes {
+        availableForSale
+        currentlyNotInStock
+      }
+    }
+    preorderDate: metafield(namespace: "custom", key: "preorder_date") {
+      value
+    }
   }
 ` as const;
 

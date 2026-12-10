@@ -213,6 +213,15 @@ const RECOMMENDED_PRODUCTS_QUERY = `#graphql
       width
       height
     }
+    variants(first: 25) {
+      nodes {
+        availableForSale
+        currentlyNotInStock
+      }
+    }
+    preorderDate: metafield(namespace: "custom", key: "preorder_date") {
+      value
+    }
   }
   query RecommendedProducts ($country: CountryCode, $language: LanguageCode)
     @inContext(country: $country, language: $language) {
