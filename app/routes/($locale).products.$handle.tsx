@@ -219,7 +219,6 @@ export default function Product() {
 const PRODUCT_VARIANT_FRAGMENT = `#graphql
   fragment ProductVariant on ProductVariant {
     availableForSale
-    currentlyNotInStock
     compareAtPrice {
       amount
       currencyCode

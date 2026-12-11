@@ -216,7 +216,6 @@ const RECOMMENDED_PRODUCTS_QUERY = `#graphql
     variants(first: 25) {
       nodes {
         availableForSale
-        currentlyNotInStock
       }
     }
     preorderDate: metafield(namespace: "custom", key: "preorder_date") {

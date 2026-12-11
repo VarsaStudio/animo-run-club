@@ -20,7 +20,7 @@ export function ProductAddToCart({
 }) {
   const {t} = useTranslation();
   const {open} = useAside();
-  const isPreorder = isPreorderVariant(selectedVariant);
+  const isPreorder = isPreorderVariant(selectedVariant, preorderDate);
   const preorderText = usePreorderText(preorderDate);
 
   return (

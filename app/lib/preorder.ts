@@ -6,21 +6,31 @@ export const PREORDER_ATTRIBUTE_KEY = 'Pre-order';
 
 type VariantStock = {
   availableForSale: boolean;
-  currentlyNotInStock: boolean;
 };
 
+/** Whether the product's `custom.preorder_date` metafield has a value. */
+export function hasPreorderDate(dateValue?: string | null): boolean {
+  return Boolean(dateValue?.trim());
+}
+
 /**
- * A variant is on pre-order when it tracks inventory, has none left and keeps
- * selling ("Sell when out of stock"). Variants without inventory tracking
- * report `currentlyNotInStock: false`, so they are never pre-orders.
+ * A variant is on pre-order when it can be bought and its product has a
+ * `custom.preorder_date`. Pre-orders are limited with the normal inventory:
+ * with "Sell when out of stock" off, the variant sells out at 0.
  */
-export function isPreorderVariant(variant?: VariantStock | null): boolean {
-  return Boolean(variant?.availableForSale && variant.currentlyNotInStock);
+export function isPreorderVariant(
+  variant: VariantStock | null | undefined,
+  dateValue?: string | null,
+): boolean {
+  return Boolean(variant?.availableForSale && hasPreorderDate(dateValue));
 }
 
 /** Whether any of a product's variants is on pre-order (catalog badge). */
-export function hasPreorderVariant(variants: VariantStock[]): boolean {
-  return variants.some(isPreorderVariant);
+export function hasPreorderVariant(
+  variants: VariantStock[],
+  dateValue?: string | null,
+): boolean {
+  return variants.some((variant) => isPreorderVariant(variant, dateValue));
 }
 
 /**

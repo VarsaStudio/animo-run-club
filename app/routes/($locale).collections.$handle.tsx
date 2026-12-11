@@ -134,7 +134,6 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
     variants(first: 25) {
       nodes {
         availableForSale
-        currentlyNotInStock
       }
     }
     preorderDate: metafield(namespace: "custom", key: "preorder_date") {

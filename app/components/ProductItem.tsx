@@ -22,7 +22,10 @@ export function ProductItem({
   const variantUrl = useVariantUrl(product.handle);
   const image = product.featuredImage;
   const {t} = useTranslation();
-  const isPreorder = hasPreorderVariant(product.variants.nodes);
+  const isPreorder = hasPreorderVariant(
+    product.variants.nodes,
+    product.preorderDate?.value,
+  );
   return (
     <Link
       className="product-item"
