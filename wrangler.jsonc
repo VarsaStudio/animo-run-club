@@ -5,7 +5,8 @@
   "main": "dist/server/index.js",
   "vars": {
     "PUBLIC_CUSTOMER_ACCOUNT_API_CLIENT_ID": "d95f8e28-ed79-4139-9854-a6dfad5b9826",
-    "PUBLIC_CUSTOMER_ACCOUNT_API_URL": "https://shopify.com/67079307470"
+    "PUBLIC_CUSTOMER_ACCOUNT_API_URL": "https://shopify.com/67079307470",
+    "PUBLIC_CHECKOUT_DOMAIN": "checkout.animorunclub.com"
   },
   "assets": {
     "directory": "dist/client",

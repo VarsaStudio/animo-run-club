@@ -548,11 +548,33 @@ button.reset:hover:not(:has(> *)) {
   min-height: 11rem; /* room for at least one line */
 }
 
+/* Cart drawer: no divider under the heading, items start right at the
+   header's bottom edge (level with the navbar line) */
+aside:has(.cart-main--aside) header {
+  border-bottom: none;
+}
+
+aside:has(.cart-main--aside) main {
+  margin-top: 0;
+}
+
+/* Drop the global section padding (reset.css) so the lines start at the
+   header and the summary sits near the bottom of the drawer */
+.cart-main.cart-main--aside {
+  padding: 0;
+}
+
+.cart-main--aside .cart-lines > ul > li.cart-line:first-child {
+  padding-top: 0;
+}
+
 .cart-line {
   padding: 0.75rem 0;
 }
 
+/* Center the product image vertically against its text block */
 .cart-line-inner {
+  align-items: center;
   display: flex;
 }
 
@@ -663,7 +685,7 @@ button.reset:hover:not(:has(> *)) {
 /* Tighten spacing between subtotal, discount code and gift card code */
 .cart-summary-aside section,
 .cart-summary-page section {
-  padding: 0.8rem 1rem;
+  padding: 0.35rem 0;
 }
 
 .cart-summary-aside dl,
@@ -675,6 +697,29 @@ button.reset:hover:not(:has(> *)) {
 .cart-summary-page section input {
   margin-top: 0;
   margin-bottom: 0.25rem;
+}
+
+/* Discount / gift card rows: compact input + Apply on one line */
+.cart-code-form {
+  align-items: stretch;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cart-summary-aside .cart-code-form input,
+.cart-summary-page .cart-code-form input {
+  flex: 1;
+  font-size: 0.875rem;
+  margin: 0;
+  max-width: 16rem;
+  min-width: 0;
+  padding: 0.35rem 0.6rem;
+}
+
+.cart-summary-aside .cart-code-form button[type='submit'],
+.cart-summary-page .cart-code-form button[type='submit'] {
+  font-size: 0.875rem;
+  padding: 0 1rem;
 }
 
 /* Apply buttons: black, rounded, grey while pressed */
@@ -694,6 +739,49 @@ button.reset:hover:not(:has(> *)) {
 .cart-summary-page section button[type='submit']:disabled {
   background: #9ca3af;
   border-color: #9ca3af;
+}
+
+/* Continue to Checkout: big black button, arrow nudges right on hover */
+.cart-checkout {
+  padding: 0.75rem 0 0;
+}
+
+.cart-checkout-button {
+  align-items: center;
+  background: #000;
+  border-radius: 4px;
+  color: #fff;
+  display: flex;
+  font-size: 1.125rem;
+  font-weight: 700;
+  gap: 0.75rem;
+  justify-content: center;
+  letter-spacing: 0.02em;
+  padding: 1.1rem 1.5rem;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+  width: 100%;
+}
+
+.cart-checkout-button:hover {
+  background: #222;
+  color: #fff;
+  text-decoration: none;
+}
+
+.cart-checkout-arrow {
+  font-size: 1.35rem;
+  line-height: 1;
+  transition: transform 150ms ease;
+}
+
+.cart-checkout-button:hover .cart-checkout-arrow {
+  transform: translateX(4px);
+}
+
+.cart-checkout-button[aria-disabled='true'] {
+  background: #4b5563;
+  cursor: wait;
 }
 
 /*

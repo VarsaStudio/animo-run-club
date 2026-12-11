@@ -22,6 +22,7 @@ import tailwindStyles from '~/styles/tailwind.css?url';
 import {PageLayout} from './components/PageLayout';
 import i18n, {localeToLanguage} from '~/i18n/config';
 import {COUNTDOWN_PATH} from '~/lib/launch';
+import {fontFaceCss, fontPreloadLinks} from '~/lib/fonts';
 
 export type RootLoader = typeof loader;
 
@@ -69,6 +70,7 @@ export function links() {
       href: 'https://shop.app',
     },
     {rel: 'icon', type: 'image/svg+xml', href: favicon},
+    ...fontPreloadLinks,
   ];
 }
 
@@ -187,6 +189,7 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <link rel="stylesheet" href={resetStyles}></link>
         <link rel="stylesheet" href={tailwindStyles}></link>
         <link rel="stylesheet" href={appStyles}></link>
+        <style dangerouslySetInnerHTML={{__html: fontFaceCss}} />
         <Meta />
         <Links />
       </head>
