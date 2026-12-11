@@ -53,6 +53,11 @@ export async function createHydrogenRouterContext(
       cart: {
         queryFragment: CART_QUERY_FRAGMENT,
       },
+      // The Shopify CLI tunnels through *.trycloudflare.com, which Hydrogen's
+      // dev-only tunnel check rejects (it expects *.tryhydrogen.dev).
+      customerAccount: {
+        useCustomAuthDomain: true,
+      },
     },
     additionalContext,
   );

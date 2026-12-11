@@ -9,6 +9,7 @@ import {useTranslation} from 'react-i18next';
 import type {HeaderQuery, CartApiQueryFragment} from 'storefrontapi.generated';
 import {useAside} from '~/components/Aside';
 import {useLocalePrefix} from '~/lib/i18n';
+import {FONT} from '~/lib/fonts';
 
 interface HeaderProps {
   header: HeaderQuery;
@@ -75,7 +76,7 @@ export function Header({
             y="130"
             fill="currentColor"
             fontSize="82"
-            fontFamily="Arial, sans-serif"
+            fontFamily={FONT}
             fontWeight="bold"
             textAnchor="middle"
           >

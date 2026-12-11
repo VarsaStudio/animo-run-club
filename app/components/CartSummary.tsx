@@ -52,6 +52,8 @@ function CartCheckoutActions({checkoutUrl}: {checkoutUrl?: string}) {
   const {t} = useTranslation();
   if (!checkoutUrl) return null;
 
+  // Render the button straight away; it becomes a link once Shopify returns
+  // the checkout URL, so it doesn't pop in after the optimistic cart lines.
   return (
     <div>
       <a href={checkoutUrl} target="_self">
@@ -101,7 +103,7 @@ function CartDiscounts({
 
       {/* Show an input to apply a discount */}
       <UpdateDiscountForm discountCodes={codes}>
-        <div>
+        <div className="cart-code-form">
           <label htmlFor={discountCodeInputId} className="sr-only">
             {t('cart.discount_code')}
           </label>
@@ -226,7 +228,7 @@ function CartGiftCard({
       )}
 
       <AddGiftCardForm fetcherKey="gift-card-add">
-        <div>
+        <div className="cart-code-form">
           <label htmlFor={giftCardInputId} className="sr-only">
             {t('cart.gift_card_code')}
           </label>
@@ -237,7 +239,6 @@ function CartGiftCard({
             placeholder={t('cart.gift_card_code')}
             ref={giftCardCodeInput}
           />
-          &nbsp;
           <button
             type="submit"
             disabled={giftCardAddFetcher.state !== 'idle'}
