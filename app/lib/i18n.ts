@@ -28,11 +28,11 @@ export interface I18nLocale extends I18nBase {
 }
 
 /**
- * Languages that the Shopify Storefront API accepts for this store.
- * Frontend translations (i18next) are handled separately — the URL prefix
- * still drives the UI language even when the Storefront API stays in EN.
+ * Languages published in Shopify for this store, passed to the Storefront API
+ * through `@inContext(language:)` so products, cart and checkout come back
+ * translated. Frontend translations (i18next) are handled separately.
  */
-const SHOPIFY_SUPPORTED_LANGUAGES = new Set(['EN']);
+const SHOPIFY_SUPPORTED_LANGUAGES = new Set(['EN', 'ES']);
 
 export function getLocaleFromRequest(request: Request): I18nLocale {
   const url = new URL(request.url);
@@ -64,6 +64,15 @@ export function useLocalePrefix(): string {
   const firstSegment = pathname.split('/')[1]?.toUpperCase() ?? '';
   const hasLocalePrefix = /^[A-Z]{2}-[A-Z]{2}$/.test(firstSegment);
   return hasLocalePrefix ? `/${firstSegment}` : '';
+}
+
+/**
+ * The cart route in the current language ("/ES-US/cart" or "/cart"). Cart
+ * forms post here so the cart action runs with the page's language, and the
+ * cart (and its checkout) is created in that language.
+ */
+export function useCartRoute(): string {
+  return `${useLocalePrefix()}/cart`;
 }
 
 /** Languages the UI is translated into; English is the unprefixed default. */

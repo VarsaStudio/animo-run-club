@@ -7,6 +7,7 @@ import {useTranslation} from 'react-i18next';
 import {ProductPrice} from './ProductPrice';
 import {useAside} from './Aside';
 import {PREORDER_ATTRIBUTE_KEY, usePreorderText} from '~/lib/preorder';
+import {useCartRoute} from '~/lib/i18n';
 import type {
   CartApiQueryFragment,
   CartLineFragment,
@@ -165,10 +166,11 @@ function CartLineRemoveButton({
   disabled: boolean;
 }) {
   const {t} = useTranslation();
+  const cartRoute = useCartRoute();
   return (
     <CartForm
       fetcherKey={getUpdateKey(lineIds)}
-      route="/cart"
+      route={cartRoute}
       action={CartForm.ACTIONS.LinesRemove}
       inputs={{lineIds}}
     >
@@ -187,11 +189,12 @@ function CartLineUpdateButton({
   lines: CartLineUpdateInput[];
 }) {
   const lineIds = lines.map((line) => line.id);
+  const cartRoute = useCartRoute();
 
   return (
     <CartForm
       fetcherKey={getUpdateKey(lineIds)}
-      route="/cart"
+      route={cartRoute}
       action={CartForm.ACTIONS.LinesUpdate}
       inputs={{lines}}
     >
