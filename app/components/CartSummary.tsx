@@ -50,17 +50,41 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
 }
 
 function CartCheckoutActions({checkoutUrl}: {checkoutUrl?: string}) {
+<<<<<<< HEAD
   const {t} = useTranslation();
   if (!checkoutUrl) return null;
+=======
+  const label = (
+    <>
+      <span>Continue to Checkout</span>
+      <span className="cart-checkout-arrow" aria-hidden="true">
+        &rarr;
+      </span>
+    </>
+  );
+>>>>>>> 85414aa (adding some working files to our code base)
 
   // Render the button straight away; it becomes a link once Shopify returns
   // the checkout URL, so it doesn't pop in after the optimistic cart lines.
   return (
+<<<<<<< HEAD
     <div>
       <a href={checkoutUrl} target="_self">
         <p>{t('cart.checkout')}</p>
       </a>
       <br />
+=======
+    <div className="cart-checkout">
+      {checkoutUrl ? (
+        <a href={checkoutUrl} target="_self" className="cart-checkout-button">
+          {label}
+        </a>
+      ) : (
+        <span className="cart-checkout-button" aria-disabled="true">
+          {label}
+        </span>
+      )}
+>>>>>>> 85414aa (adding some working files to our code base)
     </div>
   );
 }
@@ -114,9 +138,14 @@ function CartDiscounts({
             name="discountCode"
             placeholder={t('cart.discount_code')}
           />
+<<<<<<< HEAD
           &nbsp;
           <button type="submit" aria-label={t('cart.apply_discount')}>
             {t('cart.apply')}
+=======
+          <button type="submit" aria-label="Apply discount code">
+            Apply
+>>>>>>> 85414aa (adding some working files to our code base)
           </button>
         </div>
       </UpdateDiscountForm>
