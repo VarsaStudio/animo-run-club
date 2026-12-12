@@ -5,7 +5,9 @@ import type {
   CollectionItemFragment,
   RecommendedProductFragment,
 } from 'storefrontapi.generated';
+import {useTranslation} from 'react-i18next';
 import {useVariantUrl} from '~/lib/variants';
+import {hasPreorderVariant} from '~/lib/preorder';
 
 export function ProductItem({
   product,
@@ -19,6 +21,11 @@ export function ProductItem({
 }) {
   const variantUrl = useVariantUrl(product.handle);
   const image = product.featuredImage;
+  const {t} = useTranslation();
+  const isPreorder = hasPreorderVariant(
+    product.variants.nodes,
+    product.preorderDate?.value,
+  );
   return (
     <Link
       className="product-item"
@@ -35,6 +42,11 @@ export function ProductItem({
             loading={loading}
             sizes="(min-width: 45em) 33vw, 50vw"
           />
+          {isPreorder && (
+            <span className="absolute top-2 left-2 bg-black text-white text-[10px] tracking-[0.2em] uppercase font-medium px-2 py-1">
+              {t('product.pre_order')}
+            </span>
+          )}
         </div>
       )}
       <h4 className="mt-3 text-center text-lg font-bold">{product.title}</h4>

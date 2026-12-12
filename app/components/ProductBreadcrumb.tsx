@@ -1,6 +1,6 @@
 import {Link} from 'react-router';
 import {useTranslation} from 'react-i18next';
-import {useLocalePrefix} from '~/lib/i18n';
+import {useCollectionText, useLocalePrefix} from '~/lib/i18n';
 
 export function ProductBreadcrumb({
   title,
@@ -13,10 +13,11 @@ export function ProductBreadcrumb({
 }) {
   const {t} = useTranslation();
   const localePrefix = useLocalePrefix();
+  const collectionText = useCollectionText();
 
   return (
     <nav
-      aria-label="Breadcrumb"
+      aria-label={t('common.breadcrumb')}
       className={`flex items-center uppercase text-black/40 ${className}`}
     >
       <Link
@@ -31,7 +32,7 @@ export function ProductBreadcrumb({
           to={`${localePrefix}/collections/${collection.handle}`}
           className="hover:text-black transition-colors"
         >
-          {collection.title}
+          {collectionText.title(collection)}
         </Link>
       ) : (
         <Link

@@ -1,16 +1,38 @@
 import {useLocation} from 'react-router';
+import {useTranslation} from 'react-i18next';
 import type {I18nBase} from '@shopify/hydrogen';
+import i18n from '~/i18n/config';
+
+/**
+ * Translates Shopify collection content on the frontend while the Storefront
+ * API only serves English (see SHOPIFY_SUPPORTED_LANGUAGES). Looks up
+ * `collection_names.<handle>.title|description` in the i18n files and falls
+ * back to the text Shopify returned when there is no translation.
+ */
+export function useCollectionText() {
+  const {t} = useTranslation();
+  return {
+    title: (collection: {handle: string; title: string}) =>
+      t(`collection_names.${collection.handle}.title`, {
+        defaultValue: collection.title,
+      }),
+    description: (collection: {handle: string; description?: string | null}) =>
+      t(`collection_names.${collection.handle}.description`, {
+        defaultValue: collection.description ?? '',
+      }),
+  };
+}
 
 export interface I18nLocale extends I18nBase {
   pathPrefix: string;
 }
 
 /**
- * Languages that the Shopify Storefront API accepts for this store.
- * Frontend translations (i18next) are handled separately — the URL prefix
- * still drives the UI language even when the Storefront API stays in EN.
+ * Languages published in Shopify for this store, passed to the Storefront API
+ * through `@inContext(language:)` so products, cart and checkout come back
+ * translated. Frontend translations (i18next) are handled separately.
  */
-const SHOPIFY_SUPPORTED_LANGUAGES = new Set(['EN']);
+const SHOPIFY_SUPPORTED_LANGUAGES = new Set(['EN', 'ES']);
 
 export function getLocaleFromRequest(request: Request): I18nLocale {
   const url = new URL(request.url);
@@ -44,6 +66,15 @@ export function useLocalePrefix(): string {
   return hasLocalePrefix ? `/${firstSegment}` : '';
 }
 
+/**
+ * The cart route in the current language ("/ES-US/cart" or "/cart"). Cart
+ * forms post here so the cart action runs with the page's language, and the
+ * cart (and its checkout) is created in that language.
+ */
+export function useCartRoute(): string {
+  return `${useLocalePrefix()}/cart`;
+}
+
 /** Languages the UI is translated into; English is the unprefixed default. */
 export const LANGUAGES = [
   {code: 'en', label: 'EN', prefix: ''},
@@ -71,6 +102,15 @@ export function languageFromPath(pathname: string): LanguageCode {
     (language) => language.prefix && language.prefix.slice(1) === firstSegment,
   );
   return match?.code ?? 'en';
+}
+
+/**
+ * A translator for route `meta` functions, which can't use hooks. It picks the
+ * language from the URL being rendered, so titles match the page's language
+ * even before i18next has switched on a client-side navigation.
+ */
+export function metaT(location: {pathname: string}) {
+  return i18n.getFixedT(languageFromPath(location.pathname));
 }
 
 /** `pathname` in another language: its locale prefix swapped for that language's. */

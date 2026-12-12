@@ -6,6 +6,7 @@ import {
   useState,
 } from 'react';
 import {useId} from 'react';
+import {useTranslation} from 'react-i18next';
 
 type AsideType = 'search' | 'cart' | 'mobile' | 'closed';
 type AsideContextValue = {
@@ -38,6 +39,7 @@ export function Aside({
   customHeader?: React.ReactNode;
 }) {
   const {type: activeType, close} = useAside();
+  const {t} = useTranslation();
   const expanded = type === activeType;
   const id = useId();
   useEffect(() => {
@@ -63,7 +65,7 @@ export function Aside({
       className={`overlay${expanded ? ' expanded' : ''}${side === 'left' ? ' overlay--left' : ''}`}
       role="dialog"
       aria-labelledby={customHeader !== undefined ? undefined : id}
-      aria-label={customHeader !== undefined ? 'Navigation menu' : undefined}
+      aria-label={customHeader !== undefined ? t('common.navigation_menu') : undefined}
     >
       <button className="close-outside" onClick={close} />
       <aside className={side === 'left' ? 'aside--left' : undefined}>
@@ -73,7 +75,7 @@ export function Aside({
           ) : (
             <>
               <h3 id={id}>{heading}</h3>
-              <button className="close reset" onClick={close} aria-label="Close">
+              <button className="close reset" onClick={close} aria-label={t('common.close')}>
                 &times;
               </button>
             </>

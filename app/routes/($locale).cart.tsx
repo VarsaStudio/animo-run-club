@@ -3,9 +3,11 @@ import type {Route} from './+types/cart';
 import type {CartQueryDataReturn} from '@shopify/hydrogen';
 import {CartForm} from '@shopify/hydrogen';
 import {CartMain} from '~/components/CartMain';
+import {useTranslation} from 'react-i18next';
+import {metaT} from '~/lib/i18n';
 
-export const meta: Route.MetaFunction = () => {
-  return [{title: `Ánimo | Cart`}];
+export const meta: Route.MetaFunction = ({location}) => {
+  return [{title: metaT(location)('meta.cart_title')}];
 };
 
 export const headers: HeadersFunction = ({actionHeaders}) => actionHeaders;
@@ -103,10 +105,11 @@ export async function loader({context}: Route.LoaderArgs) {
 
 export default function Cart() {
   const cart = useLoaderData<typeof loader>();
+  const {t} = useTranslation();
 
   return (
     <div className="cart">
-      <h1>Cart</h1>
+      <h1>{t('cart.title')}</h1>
       <CartMain layout="page" cart={cart} />
     </div>
   );

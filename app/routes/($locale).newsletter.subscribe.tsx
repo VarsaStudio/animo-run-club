@@ -1,10 +1,14 @@
 import {data, Form, useActionData, useNavigation} from 'react-router';
+import {useTranslation} from 'react-i18next';
 import type {Route} from './+types/newsletter.subscribe';
-import {subscribeToNewsletter} from '~/lib/newsletter.server';
+import {
+  subscribeToNewsletter,
+  type NewsletterError,
+} from '~/lib/newsletter.server';
 
 type ActionResponse =
   | {success: true; error?: never}
-  | {success?: never; error: string};
+  | {success?: never; error: NewsletterError};
 
 export async function action({request, context}: Route.ActionArgs) {
   const formData = await request.formData();
@@ -18,22 +22,18 @@ export async function action({request, context}: Route.ActionArgs) {
 }
 
 export default function NewsletterSubscribePage() {
+  const {t} = useTranslation();
   const actionData = useActionData<ActionResponse>();
   const navigation = useNavigation();
   const isSubmitting = navigation.state === 'submitting';
 
   return (
     <div className="px-8 sm:px-12 lg:px-16 py-12 max-w-lg">
-      <h1 className="text-2xl font-bold mb-4">Sign up for our newsletter</h1>
-      <p className="text-sm text-gray-600 mb-8">
-        Stay up to date with the latest drops, events, and stories from Ánimo
-        Run Club.
-      </p>
+      <h1 className="text-2xl font-bold mb-4">{t('newsletter.title')}</h1>
+      <p className="text-sm text-gray-600 mb-8">{t('newsletter.intro')}</p>
 
       {actionData?.success ? (
-        <p className="text-sm font-medium">
-          Thanks for subscribing! We&apos;ll be in touch.
-        </p>
+        <p className="text-sm font-medium">{t('newsletter.thanks')}</p>
       ) : (
         <Form method="post">
           <div className="flex items-center border-b border-black pb-1">
@@ -42,14 +42,14 @@ export default function NewsletterSubscribePage() {
               name="email"
               required
               pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
-              title="Please enter a valid email address"
-              placeholder="Insert your e-mail address *"
+              title={t('common.invalid_email_title')}
+              placeholder={t('common.email_placeholder')}
               className="flex-1 bg-transparent text-sm outline-none focus:outline-none focus:ring-0 placeholder:text-gray-500"
             />
             <button
               type="submit"
               disabled={isSubmitting}
-              aria-label="Subscribe"
+              aria-label={t('common.subscribe')}
               className="ml-2 disabled:opacity-50"
             >
               <svg
@@ -69,7 +69,9 @@ export default function NewsletterSubscribePage() {
           </div>
 
           {actionData?.error && (
-            <p className="text-sm text-red-600 mt-3">{actionData.error}</p>
+            <p className="text-sm text-red-600 mt-3">
+              {t(`newsletter.errors.${actionData.error}`)}
+            </p>
           )}
         </Form>
       )}

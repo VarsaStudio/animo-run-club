@@ -3,11 +3,13 @@ import type {Route} from './+types/blogs._index';
 import {getPaginationVariables} from '@shopify/hydrogen';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import type {BlogsQuery} from 'storefrontapi.generated';
+import {useTranslation} from 'react-i18next';
+import {metaT} from '~/lib/i18n';
 
 type BlogNode = BlogsQuery['blogs']['nodes'][0];
 
-export const meta: Route.MetaFunction = () => {
-  return [{title: `Ánimo | Blogs`}];
+export const meta: Route.MetaFunction = ({location}) => {
+  return [{title: metaT(location)('meta.blogs_title')}];
 };
 
 export async function loader(args: Route.LoaderArgs) {
@@ -52,10 +54,11 @@ function loadDeferredData({context}: Route.LoaderArgs) {
 
 export default function Blogs() {
   const {blogs} = useLoaderData<typeof loader>();
+  const {t} = useTranslation();
 
   return (
     <div className="blogs">
-      <h1>Blogs</h1>
+      <h1>{t('blogs.title')}</h1>
       <div className="blogs-grid">
         <PaginatedResourceSection<BlogNode> connection={blogs}>
           {({node: blog}) => (

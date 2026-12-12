@@ -7,14 +7,19 @@ import {ProductOptions} from '~/components/ProductOptions';
 export function ProductForm({
   productOptions,
   selectedVariant,
+  preorderDate,
 }: {
   productOptions: MappedProductOptions[];
   selectedVariant: ProductFragment['selectedOrFirstAvailableVariant'];
+  preorderDate?: string | null;
 }) {
   return (
     <div>
       <ProductOptions productOptions={productOptions} />
-      <ProductAddToCart selectedVariant={selectedVariant} />
+      <ProductAddToCart
+        selectedVariant={selectedVariant}
+        preorderDate={preorderDate}
+      />
     </div>
   );
 }

@@ -8,6 +8,7 @@ import {
   languageFromPath,
   localizePath,
   rememberLanguage,
+  useCollectionText,
   useLocalePrefix,
 } from '~/lib/i18n';
 import {CookieSettingsContext, Footer} from '~/components/Footer';
@@ -100,6 +101,7 @@ function SearchAside({collections}: {collections: SearchCollection[]}) {
   const {type, close} = useAside();
   const {t} = useTranslation();
   const localePrefix = useLocalePrefix();
+  const collectionText = useCollectionText();
   const isOpen = type === 'search';
 
   return (
@@ -155,7 +157,7 @@ function SearchAside({collections}: {collections: SearchCollection[]}) {
                   className="search-overlay-link"
                   onClick={close}
                 >
-                  {collection.title}
+                  {collectionText.title(collection)}
                 </NavLink>
               </li>
             ))}

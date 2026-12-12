@@ -1,11 +1,12 @@
 import {useId} from 'react';
 import {useLoaderData, Link} from 'react-router';
+import {useTranslation} from 'react-i18next';
 import type {Route} from './+types/collections._index';
 import {getPaginationVariables, Image} from '@shopify/hydrogen';
 import type {CollectionFragment} from 'storefrontapi.generated';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import {PhotoCarousel} from '~/components/PhotoCarousel';
-import {useLocalePrefix} from '~/lib/i18n';
+import {useCollectionText, useLocalePrefix} from '~/lib/i18n';
 
 export async function loader(args: Route.LoaderArgs) {
   // Start fetching non-critical data without blocking time to first byte
@@ -47,10 +48,11 @@ function loadDeferredData({context}: Route.LoaderArgs) {
 
 export default function Collections() {
   const {collections} = useLoaderData<typeof loader>();
+  const {t} = useTranslation();
 
   return (
     <div className="collections">
-      <h1>Collections</h1>
+      <h1>{t('collections.title')}</h1>
       <PaginatedResourceSection<CollectionFragment>
         connection={collections}
         resourcesClassName="collections-grid"
@@ -78,6 +80,10 @@ function CollectionItem({
   collection: CollectionFragment;
   index: number;
 }) {
+  const {t} = useTranslation();
+  const collectionText = useCollectionText();
+  const title = collectionText.title(collection);
+  const description = collectionText.description(collection);
   const localePrefix = useLocalePrefix();
   const headingId = useId();
   const to = `${localePrefix}/collections/${collection.handle}`;
@@ -87,14 +93,14 @@ function CollectionItem({
 
   return (
     <div className="collection-preview">
-      <span className="collection-preview-badge">New Collection</span>
+      <span className="collection-preview-badge">
+        {t('collections.new_badge')}
+      </span>
       <div className="collection-preview-header">
         <div className="collection-preview-heading">
-          <h2 id={headingId}>{collection.title}</h2>
-          {collection.description && (
-            <p className="collection-preview-subtitle">
-              {collection.description}
-            </p>
+          <h2 id={headingId}>{title}</h2>
+          {description && (
+            <p className="collection-preview-subtitle">{description}</p>
           )}
         </div>
         <Link
@@ -102,7 +108,7 @@ function CollectionItem({
           prefetch="intent"
           className="flex items-center gap-2 text-[11px] tracking-widest uppercase text-black/50 hover:text-black transition-colors group"
         >
-          <span>View Collection</span>
+          <span>{t('collections.view_collection')}</span>
           <span
             aria-hidden="true"
             className="group-hover:translate-x-0.5 transition-transform"
@@ -134,7 +140,7 @@ function CollectionItem({
       )}
       {images.length > 1 && (
         <p className="collection-preview-caption">
-          Swipe to explore • {collection.title}
+          {t('collections.swipe_to_explore', {title})}
         </p>
       )}
     </div>

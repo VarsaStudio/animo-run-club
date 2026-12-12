@@ -291,6 +291,9 @@ const PRODUCT_FRAGMENT = `#graphql
     dimensions: metafield(namespace: "custom", key: "dimensions") {
       value
     }
+    preorderDate: metafield(namespace: "custom", key: "preorder_date") {
+      value
+    }
     categoryMetafields: metafields(identifiers: $categoryMetafields) {
       key
       references(first: 10) {

@@ -23,9 +23,17 @@
     "home": "Home",
     "collections": "Collections",
     "events": "Races",
+    "collabs": "Collabs",
     "open_menu": "Open menu",
     "search": "Search",
     "cart": "Cart ({{count}} items)"
+  },
+  "collabs": {
+    "title": "COLLABS",
+    "intro": "Beyond our weekly miles, we love teaming up with creators, local businesses, and brands that move with purpose. Discover the special sessions, recovery events, and exclusive drops born from our collaborations. Every partnership is about elevating the run and celebrating our people at",
+    "club_name": "[ÁNIMO] RUN CLUB",
+    "cta": "DISCOVER COLLABORATIONS",
+    "partners_label": "Our partners"
   },
   "events": {
     "title": "SOCIAL RUNS & WALKS",
@@ -53,7 +61,7 @@
     "special": {
       "gala": {
         "badge": "Past Event",
-        "title": "Run Club Summer Gala & Fundraiser",
+        "title": "[Ánimo] Run Club Summer Gala & Fundraiser",
         "when": "August 14 · 6:30 – 8:30 PM",
         "text": "An evening bringing the Ánimo community together to celebrate and raise funds for the club.",
         "place": "Private address · Sag Harbor",
@@ -62,15 +70,30 @@
       },
       "halloween": {
         "badge": "Special",
-        "title": "Run Club x 11937 Fitness Present: Jenny's Halloween Shakeout Run",
+        "title": "[Ánimo] Run Club x 11937 Fitness Present: Jenny's Halloween Shakeout Run",
         "when": "October 30 · 5:30 – 7:30 PM",
         "text": "A festive shakeout run presented by Ánimo Run Club and 11937 Fitness.",
         "place": "11937 Fitness Inc · 79 Newtown Lane, East Hampton, NY 11937",
         "options": "Halloween Fitness Vibes",
         "link": "VIEW EVENT"
+      },
+      "thanksgiving": {
+        "badge": "Special",
+        "title": "[Ánimo] Run Club x Red Horse Market: Thanksgiving Kick-Off Run/Walk",
+        "when": "November 22 · 9:30 AM",
+        "text": "A Thanksgiving-week morning of movement and community in Southampton, with FREE coffee and cold brews after.",
+        "place": "Red Horse Market · 120 North Sea Road, Southampton, NY 11968",
+        "options": "3-mile run or 2-mile walk through town",
+        "link": "VIEW EVENT"
       }
     },
-    "special_title": "SPECIAL EVENTS"
+    "special_title": "SPECIAL EVENTS",
+    "empty_title": "Coming Soon",
+    "empty_text": "New events are on the way. Stay tuned!",
+    "notify_cta": "Notify me",
+    "notify_placeholder": "Your email",
+    "notify_submit": "Subscribe",
+    "notify_thanks": "Thanks! We'll let you know when new events drop."
   },
   "page_layout": {
     "cart_heading": "CART",
@@ -130,7 +153,15 @@
     "subject_other": "Other",
     "message": "Message",
     "sending": "Sending...",
-    "send_message": "Send Message"
+    "send_message": "Send Message",
+    "errors": {
+      "verification_required": "Please complete the verification.",
+      "verification_failed": "Verification failed. Please try again.",
+      "required_fields": "All fields are required.",
+      "invalid_email": "Please enter a valid email address.",
+      "invalid_subject": "Please select a valid subject.",
+      "send_failed": "Failed to send your message. Please try again."
+    }
   },
   "about": {
     "page_title": "About Us | Animo Run Club",
@@ -432,6 +463,9 @@
     "select_option": "Select {{option}}",
     "add_to_bag": "Add to Shopping Bag",
     "sold_out": "Sold Out",
+    "pre_order": "Pre-order",
+    "ready_for_pickup_from": "Ready for pickup from {{date}}",
+    "ready_for_pickup_soon": "Ready for pickup soon",
     "tax_note": "Tax included. Free shipping on orders over $150.",
     "shipping_returns": "Shipping & Returns",
     "materials_care": "Materials & Care",
@@ -451,5 +485,758 @@
     "scroll_left": "Scroll left",
     "scroll_right": "Scroll right",
     "ref": "Ref. {{sku}}"
+  },
+  "collections": {
+    "title": "Collections",
+    "new_badge": "New Collection",
+    "view_collection": "View Collection",
+    "swipe_to_explore": "Swipe to explore • {{title}}",
+    "products_title": "Products"
+  },
+  "pagination": {
+    "loading": "Loading...",
+    "load_previous": "Load previous",
+    "load_more": "Load more"
+  },
+  "common": {
+    "close": "Close",
+    "loading": "Loading...",
+    "price": "Price",
+    "breadcrumb": "Breadcrumb",
+    "navigation_menu": "Navigation menu",
+    "invalid_email_title": "Please enter a valid email address",
+    "email_placeholder": "Insert your e-mail address *",
+    "subscribe": "Subscribe"
+  },
+  "meta": {
+    "home_title": "Ánimo | Home",
+    "home_og_title": "Ánimo | Performance Apparel",
+    "home_description": "Built on community, spirit, and movement — performance apparel for every runner.",
+    "events_title": "Upcoming Events | Animo Run Club",
+    "events_description": "Weekly social runs & walks, upcoming races and special events with Ánimo Run Club.",
+    "collabs_title": "Collabs | Animo Run Club",
+    "collabs_description": "Special sessions, recovery events and exclusive drops born from the collaborations of Ánimo Run Club with creators, local businesses and brands.",
+    "collection_title": "Ánimo | {{title}} Collection",
+    "cart_title": "Ánimo | Cart",
+    "search_title": "Ánimo | Search",
+    "blogs_title": "Ánimo | Blogs"
+  },
+  "home": {
+    "background_video": "Background video",
+    "recommended_products": "Recommended Products"
+  },
+  "drop_popup": {
+    "image_alt": "Upcoming drop preview",
+    "title": "Something big is dropping soon",
+    "text": "Stay tuned — details coming soon.",
+    "thanks": "Thanks for subscribing! We'll keep you posted.",
+    "notify_me": "Notify Me"
+  },
+  "newsletter": {
+    "title": "Sign up for our newsletter",
+    "intro": "Stay up to date with the latest drops, events, and stories from Ánimo Run Club.",
+    "thanks": "Thanks for subscribing! We'll be in touch.",
+    "errors": {
+      "invalid_email": "Please enter a valid email address.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "cart": {
+    "title": "Cart",
+    "page_aria": "Cart page",
+    "drawer_aria": "Cart drawer",
+    "line_items": "Line items",
+    "line_items_with": "Line items with {{title}}",
+    "empty": "Looks like you haven’t added anything yet, let’s get you started!",
+    "continue_shopping": "Continue shopping →",
+    "quantity": "Quantity: {{quantity}}",
+    "decrease_quantity": "Decrease quantity",
+    "increase_quantity": "Increase quantity",
+    "remove": "Remove",
+    "totals": "Totals",
+    "subtotal": "Subtotal",
+    "discounts": "Discounts",
+    "remove_discount": "Remove discount",
+    "discount_code": "Discount code",
+    "apply": "Apply",
+    "apply_discount": "Apply discount code",
+    "gift_cards": "Gift cards",
+    "applied_gift_cards": "Applied Gift Card(s)",
+    "gift_card_code": "Gift card code",
+    "apply_gift_card": "Apply gift card code",
+    "remove_gift_card": "Remove gift card ending in {{lastCharacters}}",
+    "checkout": "Continue to Checkout"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search…",
+    "submit": "Search",
+    "articles": "Articles",
+    "pages": "Pages",
+    "products": "Products",
+    "collections": "Collections",
+    "load_previous": "↑ Load previous",
+    "load_more": "Load more ↓",
+    "no_results": "No results, try a different search.",
+    "no_results_for": "No results found for <term>{{term}}</term>"
+  },
+  "policies": {
+    "title": "Policies",
+    "back": "← Back to Policies"
+  },
+  "blogs": {
+    "title": "Blogs"
+  },
+  "account": {
+    "welcome_name": "Welcome, {{name}}",
+    "welcome": "Welcome to your account.",
+    "details": "Account Details",
+    "orders": "Orders",
+    "profile": "Profile",
+    "addresses": "Addresses",
+    "sign_out": "Sign out",
+    "profile_title": "My profile",
+    "personal_information": "Personal information",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "update": "Update",
+    "updating": "Updating",
+    "create_address": "Create address",
+    "no_addresses": "You have no addresses saved.",
+    "existing_addresses": "Existing addresses",
+    "create": "Create",
+    "creating": "Creating",
+    "save": "Save",
+    "saving": "Saving",
+    "delete": "Delete",
+    "deleting": "Deleting",
+    "company": "Company",
+    "address1_label": "Address line",
+    "address1": "Address line 1",
+    "address2": "Address line 2",
+    "city": "City",
+    "state": "State / Province",
+    "zip": "Zip / Postal Code",
+    "country_code": "Country Code",
+    "country": "Country",
+    "phone": "Phone",
+    "phone_number": "Phone Number",
+    "set_default_address": "Set as default address",
+    "search_orders": "Search orders",
+    "filter_orders": "Filter Orders",
+    "order_number_placeholder": "Order #",
+    "order_number": "Order number",
+    "confirmation_number_placeholder": "Confirmation #",
+    "confirmation_number": "Confirmation number",
+    "search": "Search",
+    "searching": "Searching",
+    "clear": "Clear",
+    "no_orders_match": "No orders found matching your search.",
+    "clear_filters": "Clear filters →",
+    "no_orders": "You haven't placed any orders yet.",
+    "start_shopping": "Start Shopping →",
+    "confirmation": "Confirmation: {{number}}",
+    "view_order": "View Order →",
+    "order_title": "Order {{name}}",
+    "placed_on": "Placed on {{date}}",
+    "product": "Product",
+    "price": "Price",
+    "quantity": "Quantity",
+    "total": "Total",
+    "discounts": "Discounts",
+    "subtotal": "Subtotal",
+    "tax": "Tax",
+    "percent_off": "-{{percent}}% OFF",
+    "shipping_address": "Shipping Address",
+    "no_shipping_address": "No shipping address defined",
+    "status": "Status",
+    "view_order_status": "View Order Status →"
+  },
+  "legal": {
+    "email_label": "Email",
+    "table_name": "COOKIE NAME",
+    "table_provider": "PROVIDER",
+    "table_purpose": "PURPOSE",
+    "table_duration": "DURATION"
+  },
+  "privacy_policy": {
+    "page_title": "Privacy Policy | Ánimo Run Club",
+    "title": "PRIVACY POLICY",
+    "last_updated": "Last updated: January 1, 2025",
+    "sections": [
+      {
+        "title": "1. INTRODUCTION",
+        "content": [
+          {
+            "p": "Ánimo Run Club (\"Ánimo\", \"we\", \"us\", or \"our\") is committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, purchase our products, or interact with us in any other way."
+          },
+          {
+            "p": "Please read this policy carefully. If you disagree with its terms, please discontinue use of our site."
+          }
+        ]
+      },
+      {
+        "title": "2. DATA CONTROLLER",
+        "content": [
+          {
+            "p": "The data controller responsible for your personal information is Ánimo Run Club. You can reach us at:"
+          },
+          {
+            "contact": "Contact page"
+          }
+        ]
+      },
+      {
+        "title": "3. INFORMATION WE COLLECT",
+        "content": [
+          {
+            "p": "We may collect the following categories of personal information:"
+          },
+          {
+            "sub": "Information you provide directly",
+            "content": [
+              {
+                "ul": [
+                  "Name, email address, phone number, and postal address",
+                  "Account credentials (username and password)",
+                  "Billing and payment information (processed securely by our payment providers)",
+                  "Order history and purchase records",
+                  "Communications you send us, including support requests",
+                  "Newsletter and marketing preferences"
+                ]
+              }
+            ]
+          },
+          {
+            "sub": "Information collected automatically",
+            "content": [
+              {
+                "ul": [
+                  "IP address, browser type, and operating system",
+                  "Pages visited, time spent on pages, and referring URLs",
+                  "Device identifiers and cookie data",
+                  "Geolocation data (country/region level)"
+                ]
+              }
+            ]
+          },
+          {
+            "sub": "Information from third parties",
+            "content": [
+              {
+                "ul": [
+                  "Social media platforms when you connect your account or interact with our pages",
+                  "Analytics and advertising partners",
+                  "Fraud prevention and identity verification services"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "4. HOW WE USE YOUR INFORMATION",
+        "content": [
+          {
+            "p": "We use the information we collect for the following purposes:"
+          },
+          {
+            "ul": [
+              "Processing and fulfilling your orders",
+              "Managing your account and providing customer support",
+              "Sending order confirmations, shipping updates, and service notifications",
+              "Sending marketing communications and newsletters, where you have given consent or where permitted by law",
+              "Personalizing your browsing and shopping experience",
+              "Improving our website, products, and services",
+              "Detecting and preventing fraud or unauthorized activity",
+              "Complying with legal obligations"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "5. LEGAL BASIS FOR PROCESSING",
+        "content": [
+          {
+            "p": "Where applicable under data protection law (including the GDPR), we process your personal information on the following legal bases:"
+          },
+          {
+            "ul": [
+              "<b>Contract performance</b> — to fulfill orders and manage your account",
+              "<b>Legitimate interests</b> — to improve our services, prevent fraud, and communicate with existing customers",
+              "<b>Consent</b> — for marketing communications and non-essential cookies",
+              "<b>Legal obligation</b> — where required by applicable law"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "6. COOKIES AND TRACKING TECHNOLOGIES",
+        "content": [
+          {
+            "p": "We use cookies and similar tracking technologies to enhance your experience on our website. Cookies are small data files stored on your device."
+          },
+          {
+            "sub": "Types of cookies we use",
+            "content": [
+              {
+                "ul": [
+                  "<b>Strictly necessary cookies</b> — required for the website to function (e.g., shopping cart, login session)",
+                  "<b>Analytics cookies</b> — help us understand how visitors use our site",
+                  "<b>Marketing cookies</b> — used to deliver relevant advertising",
+                  "<b>Preference cookies</b> — remember your settings and choices"
+                ]
+              }
+            ]
+          },
+          {
+            "p": "You can manage your cookie preferences at any time through our Cookie Settings link in the footer."
+          }
+        ]
+      },
+      {
+        "title": "7. SHARING YOUR INFORMATION",
+        "content": [
+          {
+            "p": "We do not sell your personal information. We may share it with the following categories of third parties:"
+          },
+          {
+            "ul": [
+              "<b>Service providers</b> — shipping carriers, payment processors, email platforms, and IT infrastructure providers who process data on our behalf",
+              "<b>Analytics partners</b> — to help us analyze website usage and improve our services",
+              "<b>Advertising networks</b> — to show you relevant ads, where you have consented",
+              "<b>Legal authorities</b> — when required by law or to protect our legal rights",
+              "<b>Business transfers</b> — in connection with a merger, acquisition, or sale of assets, where your data may be transferred as a business asset"
+            ]
+          },
+          {
+            "p": "All third-party service providers are contractually obligated to handle your data securely and only for the purposes we specify."
+          }
+        ]
+      },
+      {
+        "title": "8. INTERNATIONAL DATA TRANSFERS",
+        "content": [
+          {
+            "p": "Your information may be transferred to and processed in countries other than your country of residence. Where required, we put in place appropriate safeguards (such as Standard Contractual Clauses) to ensure your data is protected in accordance with applicable law."
+          }
+        ]
+      },
+      {
+        "title": "9. DATA RETENTION",
+        "content": [
+          {
+            "p": "We retain your personal information for as long as necessary to fulfill the purposes outlined in this policy, including for the purposes of satisfying any legal, accounting, or reporting requirements. Specifically:"
+          },
+          {
+            "ul": [
+              "Account information is retained for the life of your account plus up to 5 years",
+              "Order records are retained for at least 7 years for tax and legal purposes",
+              "Marketing preferences are retained until you unsubscribe or request deletion",
+              "Cookie data is retained according to each cookie's set expiry period"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "10. YOUR RIGHTS",
+        "content": [
+          {
+            "p": "Depending on your location, you may have the following rights regarding your personal information:"
+          },
+          {
+            "ul": [
+              "<b>Access</b> — request a copy of the personal data we hold about you",
+              "<b>Correction</b> — request that inaccurate or incomplete data be corrected",
+              "<b>Erasure</b> — request deletion of your personal data (\"right to be forgotten\")",
+              "<b>Restriction</b> — request that we restrict how we process your data",
+              "<b>Portability</b> — receive your data in a structured, machine-readable format",
+              "<b>Objection</b> — object to processing based on legitimate interests or for direct marketing",
+              "<b>Withdraw consent</b> — where processing is based on consent, you may withdraw it at any time"
+            ]
+          },
+          {
+            "p": "To exercise any of these rights, please contact us at <email>info@animorunclub.com</email>. We will respond within the timeframe required by applicable law."
+          }
+        ]
+      },
+      {
+        "title": "11. CALIFORNIA PRIVACY RIGHTS (CCPA/CPRA)",
+        "content": [
+          {
+            "p": "If you are a California resident, you have additional rights under the California Consumer Privacy Act (CCPA) and the California Privacy Rights Act (CPRA):"
+          },
+          {
+            "ul": [
+              "The right to know what personal information we collect, use, and disclose",
+              "The right to delete your personal information",
+              "The right to correct inaccurate personal information",
+              "The right to opt out of the sale or sharing of your personal information for cross-context behavioral advertising",
+              "The right to non-discrimination for exercising your privacy rights",
+              "The right to limit use of sensitive personal information"
+            ]
+          },
+          {
+            "p": "To submit a CCPA request, contact us at <email>info@animorunclub.com</email> or use the \"Do Not Sell or Share My Personal Information\" link in our website footer."
+          }
+        ]
+      },
+      {
+        "title": "12. SECURITY",
+        "content": [
+          {
+            "p": "We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. These include encryption of data in transit (TLS/SSL), access controls, and regular security reviews."
+          },
+          {
+            "p": "While we strive to use commercially acceptable means to protect your data, no method of transmission over the internet or electronic storage is 100% secure. We cannot guarantee absolute security."
+          }
+        ]
+      },
+      {
+        "title": "13. CHILDREN'S PRIVACY",
+        "content": [
+          {
+            "p": "Our website and services are not directed to individuals under the age of 16. We do not knowingly collect personal information from children. If you believe we have inadvertently collected information from a minor, please contact us immediately so we can delete it."
+          }
+        ]
+      },
+      {
+        "title": "14. THIRD-PARTY LINKS",
+        "content": [
+          {
+            "p": "Our website may contain links to third-party websites. We are not responsible for the privacy practices of those sites and encourage you to read their privacy policies before providing any personal information."
+          }
+        ]
+      },
+      {
+        "title": "15. CHANGES TO THIS POLICY",
+        "content": [
+          {
+            "p": "We may update this Privacy Policy from time to time. When we do, we will revise the \"Last updated\" date at the top of this page. Where changes are material, we will provide a more prominent notice (such as an email notification or a banner on our website). Your continued use of our services after the changes take effect constitutes acceptance of the updated policy."
+          }
+        ]
+      },
+      {
+        "title": "16. CONTACT US",
+        "content": [
+          {
+            "p": "If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:"
+          },
+          {
+            "contact": "Contact form"
+          },
+          {
+            "p": "If you are located in the European Economic Area, you also have the right to lodge a complaint with your local data protection authority."
+          }
+        ]
+      }
+    ]
+  },
+  "cookie_policy": {
+    "page_title": "Cookie Policy | Ánimo Run Club",
+    "title": "COOKIE POLICY",
+    "last_updated": "Last updated: January 1, 2025",
+    "sections": [
+      {
+        "title": "1. INTRODUCTION",
+        "content": [
+          {
+            "p": "Ánimo Run Club (\"Ánimo\", \"we\", \"us\", or \"our\") uses cookies and similar tracking technologies when you visit our website. This Cookie Policy explains what cookies are, what types we use, why we use them, and how you can control them."
+          },
+          {
+            "p": "This policy should be read alongside our <privacyLink>Privacy Policy</privacyLink>, which provides broader information about how we collect and process your personal data."
+          }
+        ]
+      },
+      {
+        "title": "2. WHAT ARE COOKIES?",
+        "content": [
+          {
+            "p": "Cookies are small text files placed on your device (computer, tablet, or mobile phone) when you visit a website. They allow the website to recognize your device, remember your preferences, and improve your experience over time."
+          },
+          {
+            "p": "Similar technologies include web beacons (tiny transparent images embedded in pages or emails), pixels, local storage, and session storage. Throughout this policy, we refer to all these technologies collectively as \"cookies.\""
+          },
+          {
+            "p": "Cookies can be:"
+          },
+          {
+            "ul": [
+              "<b>Session cookies</b> — temporary cookies that expire when you close your browser",
+              "<b>Persistent cookies</b> — cookies that remain on your device for a set period or until you delete them",
+              "<b>First-party cookies</b> — set directly by Ánimo Run Club",
+              "<b>Third-party cookies</b> — set by external services we use (e.g., analytics or advertising providers)"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "3. CATEGORIES OF COOKIES WE USE",
+        "content": [
+          {
+            "sub": "3.1 Strictly Necessary Cookies",
+            "content": [
+              {
+                "p": "These cookies are essential for the website to function and cannot be switched off. They are typically set in response to actions you take, such as logging in, adding items to your cart, or filling in forms. Without these cookies, our website cannot operate correctly."
+              },
+              {
+                "table": [
+                  {
+                    "name": "_session_id",
+                    "provider": "animorunclub.com",
+                    "purpose": "Maintains your session state across page requests",
+                    "duration": "Session"
+                  },
+                  {
+                    "name": "cart",
+                    "provider": "animorunclub.com",
+                    "purpose": "Stores the contents of your shopping cart",
+                    "duration": "2 weeks"
+                  },
+                  {
+                    "name": "_secure_session_id",
+                    "provider": "animorunclub.com",
+                    "purpose": "Maintains a secure session token for authenticated users",
+                    "duration": "Session"
+                  },
+                  {
+                    "name": "secure_customer_sig",
+                    "provider": "animorunclub.com",
+                    "purpose": "Authenticates logged-in customers",
+                    "duration": "20 years"
+                  },
+                  {
+                    "name": "storefront_digest",
+                    "provider": "animorunclub.com",
+                    "purpose": "Identifies whether the visitor has access to a password-protected storefront",
+                    "duration": "Persistent"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sub": "3.2 Analytics and Performance Cookies",
+            "content": [
+              {
+                "p": "These cookies collect information about how visitors use our website, such as which pages are visited most often and whether visitors encounter error messages. The data is aggregated and anonymous. We use this information to improve how the website works."
+              },
+              {
+                "table": [
+                  {
+                    "name": "_ga",
+                    "provider": "Google Analytics",
+                    "purpose": "Distinguishes unique users by assigning a randomly generated number",
+                    "duration": "2 years"
+                  },
+                  {
+                    "name": "_ga_*",
+                    "provider": "Google Analytics",
+                    "purpose": "Stores and counts page views for a specific property",
+                    "duration": "2 years"
+                  },
+                  {
+                    "name": "_gid",
+                    "provider": "Google Analytics",
+                    "purpose": "Distinguishes users; expires after 24 hours",
+                    "duration": "24 hours"
+                  },
+                  {
+                    "name": "_gat",
+                    "provider": "Google Analytics",
+                    "purpose": "Throttles the request rate to Google Analytics",
+                    "duration": "1 minute"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sub": "3.3 Functional and Preference Cookies",
+            "content": [
+              {
+                "p": "These cookies allow our website to remember choices you make (such as your language, country, or currency) and provide enhanced, personalized features. They may be set by us or by third-party providers whose services we have added to our pages."
+              },
+              {
+                "table": [
+                  {
+                    "name": "localization",
+                    "provider": "animorunclub.com",
+                    "purpose": "Stores your selected country and language preference",
+                    "duration": "1 year"
+                  },
+                  {
+                    "name": "currency",
+                    "provider": "animorunclub.com",
+                    "purpose": "Stores your selected currency preference",
+                    "duration": "1 year"
+                  },
+                  {
+                    "name": "recently_viewed_products",
+                    "provider": "animorunclub.com",
+                    "purpose": "Stores the products you have viewed for \"Recently Viewed\" features",
+                    "duration": "2 weeks"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "sub": "3.4 Marketing and Targeting Cookies",
+            "content": [
+              {
+                "p": "These cookies are set by us and our advertising partners to build a profile of your interests and show you relevant ads on other websites. They track your visits across sites and recognize your device. Disabling them will not stop you from seeing advertisements, but the ads you see may be less relevant to you."
+              },
+              {
+                "table": [
+                  {
+                    "name": "_fbp",
+                    "provider": "Meta (Facebook)",
+                    "purpose": "Used by Meta to deliver, measure, and improve the relevance of advertisements",
+                    "duration": "3 months"
+                  },
+                  {
+                    "name": "_fbc",
+                    "provider": "Meta (Facebook)",
+                    "purpose": "Stores the last ad click attribution data from Facebook",
+                    "duration": "2 years"
+                  },
+                  {
+                    "name": "IDE",
+                    "provider": "Google (DoubleClick)",
+                    "purpose": "Used to show Google ads based on your browsing on sites using Google services",
+                    "duration": "13 months"
+                  },
+                  {
+                    "name": "_tt_enable_cookie / _ttp",
+                    "provider": "TikTok",
+                    "purpose": "Measures the effectiveness of ads and enables ad retargeting on TikTok",
+                    "duration": "13 months"
+                  }
+                ]
+              },
+              {
+                "p": "These cookies require your prior consent. You can change your preferences at any time using our Cookie Settings tool."
+              }
+            ]
+          },
+          {
+            "sub": "3.5 Social Media Cookies",
+            "content": [
+              {
+                "p": "Our website includes features from social media platforms (such as Instagram, TikTok, and Spotify). These platforms may set cookies to enable you to share content or interact with their features. We do not control these cookies — please refer to each platform's own privacy and cookie policy."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "4. HOW WE USE COOKIE DATA",
+        "content": [
+          {
+            "p": "The data collected via cookies may be used to:"
+          },
+          {
+            "ul": [
+              "Ensure the website operates correctly and securely",
+              "Remember your preferences and settings across visits",
+              "Understand how you interact with our website so we can improve it",
+              "Measure the effectiveness of our marketing campaigns",
+              "Show you personalized content and relevant advertisements",
+              "Prevent fraudulent activity"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "5. YOUR CHOICES AND HOW TO MANAGE COOKIES",
+        "content": [
+          {
+            "sub": "5.1 Cookie Settings Tool",
+            "content": [
+              {
+                "p": "When you first visit our website, you will see a cookie consent banner. You can accept all cookies, reject non-essential cookies, or customize your preferences by category. You can update your choices at any time by clicking the \"Cookie Settings\" link in our website footer."
+              }
+            ]
+          },
+          {
+            "sub": "5.2 Browser Settings",
+            "content": [
+              {
+                "p": "Most web browsers allow you to control cookies through their settings. You can typically find these options under \"Privacy\" or \"Security\" in your browser preferences. Common actions include:"
+              },
+              {
+                "ul": [
+                  "Viewing cookies currently stored on your device",
+                  "Blocking all or specific cookies",
+                  "Deleting cookies at any time",
+                  "Setting your browser to alert you when a cookie is placed"
+                ]
+              },
+              {
+                "p": "Note that blocking certain cookies may affect the functionality of our website, including your ability to add items to your cart or log in to your account."
+              }
+            ]
+          },
+          {
+            "sub": "5.3 Opt-Out Tools from Third Parties",
+            "content": [
+              {
+                "p": "You can opt out of interest-based advertising through these resources:"
+              },
+              {
+                "ul": [
+                  "<b>Google:</b> Manage your ad preferences at adssettings.google.com",
+                  "<b>Meta (Facebook/Instagram):</b> Manage your ad preferences in your Facebook account settings",
+                  "<b>Digital Advertising Alliance (DAA):</b> optout.aboutads.info",
+                  "<b>Network Advertising Initiative (NAI):</b> optout.networkadvertising.org"
+                ]
+              }
+            ]
+          },
+          {
+            "sub": "5.4 Do Not Track",
+            "content": [
+              {
+                "p": "Some browsers have a \"Do Not Track\" (DNT) feature that signals to websites that you do not want your browsing activity tracked. Currently, there is no universally accepted standard for responding to DNT signals, and we do not currently respond to them. You can use our Cookie Settings tool to exercise specific choices."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "6. COOKIES AND PERSONAL DATA",
+        "content": [
+          {
+            "p": "Some cookies we use may be associated with personal data (for example, if you are logged in to your Ánimo account). In those cases, the processing of that personal data is governed by our <privacyLink>Privacy Policy</privacyLink>."
+          },
+          {
+            "p": "Anonymous or aggregated cookie data that cannot identify you is not considered personal data and is used only for analytical and operational purposes."
+          }
+        ]
+      },
+      {
+        "title": "7. UPDATES TO THIS POLICY",
+        "content": [
+          {
+            "p": "We may update this Cookie Policy from time to time to reflect changes in the cookies we use, new legal requirements, or improvements to our website. When we make material changes, we will update the \"Last updated\" date at the top of this page and, if necessary, display a new consent banner."
+          },
+          {
+            "p": "We encourage you to review this policy periodically to stay informed."
+          }
+        ]
+      },
+      {
+        "title": "8. CONTACT US",
+        "content": [
+          {
+            "p": "If you have any questions about our use of cookies or this Cookie Policy, please contact us:"
+          },
+          {
+            "contact": "Contact form"
+          }
+        ]
+      }
+    ]
   }
 }

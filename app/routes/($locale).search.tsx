@@ -1,4 +1,6 @@
 import {useLoaderData} from 'react-router';
+import {useTranslation} from 'react-i18next';
+import {metaT} from '~/lib/i18n';
 import type {Route} from './+types/search';
 import {getPaginationVariables, Analytics} from '@shopify/hydrogen';
 import {SearchForm} from '~/components/SearchForm';
@@ -13,8 +15,8 @@ import type {
   PredictiveSearchQuery,
 } from 'storefrontapi.generated';
 
-export const meta: Route.MetaFunction = () => {
-  return [{title: `Ánimo | Search`}];
+export const meta: Route.MetaFunction = ({location}) => {
+  return [{title: metaT(location)('meta.search_title')}];
 };
 
 export async function loader({request, context}: Route.LoaderArgs) {
@@ -38,23 +40,24 @@ export async function loader({request, context}: Route.LoaderArgs) {
  */
 export default function SearchPage() {
   const {type, term, result, error} = useLoaderData<typeof loader>();
+  const {t} = useTranslation();
   if (type === 'predictive') return null;
 
   return (
     <div className="search">
-      <h1>Search</h1>
+      <h1>{t('search.title')}</h1>
       <SearchForm>
         {({inputRef}) => (
           <>
             <input
               defaultValue={term}
               name="q"
-              placeholder="Search…"
+              placeholder={t('search.placeholder')}
               ref={inputRef}
               type="search"
             />
             &nbsp;
-            <button type="submit">Search</button>
+            <button type="submit">{t('search.submit')}</button>
           </>
         )}
       </SearchForm>

@@ -9,6 +9,7 @@ import {ProductLinks} from '~/components/ProductLinks';
 import {ProductOptions} from '~/components/ProductOptions';
 import {ProductPrice} from '~/components/ProductPrice';
 import {ProductRecommendations} from '~/components/ProductRecommendations';
+import {useCollectionText} from '~/lib/i18n';
 import type {ProductLayoutProps} from '~/lib/product';
 import {
   SHEET_EASING,
@@ -26,6 +27,7 @@ export function ProductMobileLayout({
   recommendations,
 }: ProductLayoutProps) {
   const collection = product.collections.nodes[0];
+  const collectionText = useCollectionText();
 
   return (
     <div
@@ -48,7 +50,7 @@ export function ProductMobileLayout({
             <>
               {collection && (
                 <div className="text-[9px] tracking-[0.2em] uppercase text-black/40 mb-1.5">
-                  {collection.title}
+                  {collectionText.title(collection)}
                 </div>
               )}
               <h1 className="text-xl! font-semibold leading-tight! m-0! mb-1!">
@@ -72,7 +74,10 @@ export function ProductMobileLayout({
                   <ProductOptions productOptions={productOptions} />
                 </div>
               </div>
-              <ProductAddToCart selectedVariant={selectedVariant} />
+              <ProductAddToCart
+                selectedVariant={selectedVariant}
+                preorderDate={product.preorderDate?.value}
+              />
             </>
           )}
         >

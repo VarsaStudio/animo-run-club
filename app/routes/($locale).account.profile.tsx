@@ -9,14 +9,16 @@ import {
   useOutletContext,
 } from 'react-router';
 import type {Route} from './+types/account.profile';
+import {useTranslation} from 'react-i18next';
+import {metaT} from '~/lib/i18n';
 
 export type ActionResponse = {
   error: string | null;
   customer: CustomerFragment | null;
 };
 
-export const meta: Route.MetaFunction = () => {
-  return [{title: 'Profile'}];
+export const meta: Route.MetaFunction = ({location}) => {
+  return [{title: metaT(location)('account.profile')}];
 };
 
 export async function loader({context}: Route.LoaderArgs) {
@@ -84,33 +86,34 @@ export default function AccountProfile() {
   const {state} = useNavigation();
   const action = useActionData<ActionResponse>();
   const customer = action?.customer ?? account?.customer;
+  const {t} = useTranslation();
 
   return (
     <div className="account-profile">
-      <h2>My profile</h2>
+      <h2>{t('account.profile_title')}</h2>
       <br />
       <Form method="PUT">
-        <legend>Personal information</legend>
+        <legend>{t('account.personal_information')}</legend>
         <fieldset>
-          <label htmlFor="firstName">First name</label>
+          <label htmlFor="firstName">{t('account.first_name')}</label>
           <input
             id="firstName"
             name="firstName"
             type="text"
             autoComplete="given-name"
-            placeholder="First name"
-            aria-label="First name"
+            placeholder={t('account.first_name')}
+            aria-label={t('account.first_name')}
             defaultValue={customer.firstName ?? ''}
             minLength={2}
           />
-          <label htmlFor="lastName">Last name</label>
+          <label htmlFor="lastName">{t('account.last_name')}</label>
           <input
             id="lastName"
             name="lastName"
             type="text"
             autoComplete="family-name"
-            placeholder="Last name"
-            aria-label="Last name"
+            placeholder={t('account.last_name')}
+            aria-label={t('account.last_name')}
             defaultValue={customer.lastName ?? ''}
             minLength={2}
           />
@@ -125,7 +128,7 @@ export default function AccountProfile() {
           <br />
         )}
         <button type="submit" disabled={state !== 'idle'}>
-          {state !== 'idle' ? 'Updating' : 'Update'}
+          {state !== 'idle' ? t('account.updating') : t('account.update')}
         </button>
       </Form>
     </div>

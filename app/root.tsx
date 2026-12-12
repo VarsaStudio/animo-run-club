@@ -12,6 +12,7 @@ import {
   useLocation,
 } from 'react-router';
 import {useEffect} from 'react';
+import {useTranslation} from 'react-i18next';
 import type {Route} from './+types/root';
 import favicon from '~/assets/favicon.svg';
 import {HEADER_QUERY} from '~/lib/fragments';
@@ -21,6 +22,7 @@ import tailwindStyles from '~/styles/tailwind.css?url';
 import {PageLayout} from './components/PageLayout';
 import i18n, {localeToLanguage} from '~/i18n/config';
 import {COUNTDOWN_PATH} from '~/lib/launch';
+import {fontFaceCss, fontPreloadLinks} from '~/lib/fonts';
 
 export type RootLoader = typeof loader;
 
@@ -68,6 +70,7 @@ export function links() {
       href: 'https://shop.app',
     },
     {rel: 'icon', type: 'image/svg+xml', href: favicon},
+    ...fontPreloadLinks,
   ];
 }
 
@@ -186,6 +189,7 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <link rel="stylesheet" href={resetStyles}></link>
         <link rel="stylesheet" href={tailwindStyles}></link>
         <link rel="stylesheet" href={appStyles}></link>
+        <style dangerouslySetInnerHTML={{__html: fontFaceCss}} />
         <Meta />
         <Links />
       </head>
@@ -220,6 +224,7 @@ export default function App() {
 
 export function ErrorBoundary() {
   const error = useRouteError();
+  const {t} = useTranslation();
   let errorMessage = 'Unknown error';
   let errorStatus = 500;
 
@@ -232,7 +237,7 @@ export function ErrorBoundary() {
 
   return (
     <div className="route-error">
-      <h1>Oops</h1>
+      <h1>{t('error.title')}</h1>
       <h2>{errorStatus}</h2>
       {errorMessage && (
         <fieldset>

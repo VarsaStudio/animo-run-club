@@ -6,7 +6,8 @@ import {
 } from 'react-router';
 import type {Route} from './+types/account.orders._index';
 import {useRef} from 'react';
-import {useLocalePrefix} from '~/lib/i18n';
+import {useTranslation} from 'react-i18next';
+import {metaT, useLocalePrefix} from '~/lib/i18n';
 import {
   Money,
   getPaginationVariables,
@@ -30,8 +31,8 @@ type OrdersLoaderData = {
   filters: OrderFilterParams;
 };
 
-export const meta: Route.MetaFunction = () => {
-  return [{title: 'Orders'}];
+export const meta: Route.MetaFunction = ({location}) => {
+  return [{title: metaT(location)('account.orders')}];
 };
 
 export async function loader({request, context}: Route.LoaderArgs) {
@@ -95,22 +96,27 @@ function OrdersTable({
 
 function EmptyOrders({hasFilters = false}: {hasFilters?: boolean}) {
   const localePrefix = useLocalePrefix();
+  const {t} = useTranslation();
   return (
     <div>
       {hasFilters ? (
         <>
-          <p>No orders found matching your search.</p>
+          <p>{t('account.no_orders_match')}</p>
           <br />
           <p>
-            <Link to={`${localePrefix}/account/orders`}>Clear filters →</Link>
+            <Link to={`${localePrefix}/account/orders`}>
+              {t('account.clear_filters')}
+            </Link>
           </p>
         </>
       ) : (
         <>
-          <p>You haven&apos;t placed any orders yet.</p>
+          <p>{t('account.no_orders')}</p>
           <br />
           <p>
-            <Link to={`${localePrefix}/collections`}>Start Shopping →</Link>
+            <Link to={`${localePrefix}/collections`}>
+              {t('account.start_shopping')}
+            </Link>
           </p>
         </>
       )}
@@ -124,6 +130,7 @@ function OrderSearchForm({
   currentFilters: OrderFilterParams;
 }) {
   const [searchParams, setSearchParams] = useSearchParams();
+  const {t} = useTranslation();
   const navigation = useNavigation();
   const isSearching =
     navigation.state !== 'idle' &&
@@ -155,25 +162,27 @@ function OrderSearchForm({
       ref={formRef}
       onSubmit={handleSubmit}
       className="order-search-form"
-      aria-label="Search orders"
+      aria-label={t('account.search_orders')}
     >
       <fieldset className="order-search-fieldset">
-        <legend className="order-search-legend">Filter Orders</legend>
+        <legend className="order-search-legend">
+          {t('account.filter_orders')}
+        </legend>
 
         <div className="order-search-inputs">
           <input
             type="search"
             name={ORDER_FILTER_FIELDS.NAME}
-            placeholder="Order #"
-            aria-label="Order number"
+            placeholder={t('account.order_number_placeholder')}
+            aria-label={t('account.order_number')}
             defaultValue={currentFilters.name || ''}
             className="order-search-input"
           />
           <input
             type="search"
             name={ORDER_FILTER_FIELDS.CONFIRMATION_NUMBER}
-            placeholder="Confirmation #"
-            aria-label="Confirmation number"
+            placeholder={t('account.confirmation_number_placeholder')}
+            aria-label={t('account.confirmation_number')}
             defaultValue={currentFilters.confirmationNumber || ''}
             className="order-search-input"
           />
@@ -181,7 +190,7 @@ function OrderSearchForm({
 
         <div className="order-search-buttons">
           <button type="submit" disabled={isSearching}>
-            {isSearching ? 'Searching' : 'Search'}
+            {isSearching ? t('account.searching') : t('account.search')}
           </button>
           {hasFilters && (
             <button
@@ -192,7 +201,7 @@ function OrderSearchForm({
                 formRef.current?.reset();
               }}
             >
-              Clear
+              {t('account.clear')}
             </button>
           )}
         </div>
@@ -203,20 +212,25 @@ function OrderSearchForm({
 
 function OrderItem({order}: {order: OrderItemFragment}) {
   const fulfillmentStatus = flattenConnection(order.fulfillments)[0]?.status;
+  const {t, i18n} = useTranslation();
   return (
     <>
       <fieldset>
         <Link to={`/account/orders/${btoa(order.id)}`}>
           <strong>#{order.number}</strong>
         </Link>
-        <p>{new Date(order.processedAt).toDateString()}</p>
+        <p>{new Date(order.processedAt).toLocaleDateString(i18n.language)}</p>
         {order.confirmationNumber && (
-          <p>Confirmation: {order.confirmationNumber}</p>
+          <p>
+            {t('account.confirmation', {number: order.confirmationNumber})}
+          </p>
         )}
         <p>{order.financialStatus}</p>
         {fulfillmentStatus && <p>{fulfillmentStatus}</p>}
         <Money data={order.totalPrice} />
-        <Link to={`/account/orders/${btoa(order.id)}`}>View Order →</Link>
+        <Link to={`/account/orders/${btoa(order.id)}`}>
+          {t('account.view_order')}
+        </Link>
       </fieldset>
       <br />
     </>

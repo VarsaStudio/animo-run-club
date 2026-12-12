@@ -5,9 +5,17 @@ import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 import {ProductItem} from '~/components/ProductItem';
 import type {ProductItemFragment} from 'storefrontapi.generated';
+import {metaT, useCollectionText} from '~/lib/i18n';
 
-export const meta: Route.MetaFunction = ({data}) => {
-  return [{title: `Ánimo | ${data?.collection.title ?? ''} Collection`}];
+export const meta: Route.MetaFunction = ({data, location}) => {
+  const t = metaT(location);
+  const collection = data?.collection;
+  const title = collection
+    ? t(`collection_names.${collection.handle}.title`, {
+        defaultValue: collection.title,
+      })
+    : '';
+  return [{title: t('meta.collection_title', {title})}];
 };
 
 export async function loader(args: Route.LoaderArgs) {
@@ -67,11 +75,14 @@ function loadDeferredData({context}: Route.LoaderArgs) {
 
 export default function Collection() {
   const {collection} = useLoaderData<typeof loader>();
+  const collectionText = useCollectionText();
 
   return (
     <div className="collection">
-      <h1>{collection.title}</h1>
-      <p className="collection-description">{collection.description}</p>
+      <h1>{collectionText.title(collection)}</h1>
+      <p className="collection-description">
+        {collectionText.description(collection)}
+      </p>
       <PaginatedResourceSection<ProductItemFragment>
         connection={collection.products}
         resourcesClassName="products-grid"
@@ -119,6 +130,14 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
       maxVariantPrice {
         ...MoneyProductItem
       }
+    }
+    variants(first: 25) {
+      nodes {
+        availableForSale
+      }
+    }
+    preorderDate: metafield(namespace: "custom", key: "preorder_date") {
+      value
     }
   }
 ` as const;

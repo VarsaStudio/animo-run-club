@@ -1,7 +1,8 @@
 import {Link} from 'react-router';
 import {useTranslation} from 'react-i18next';
 import type {Route} from './+types/cookie-policy._index';
-import {useLocalePrefix} from '~/lib/i18n';
+import {LegalDocument} from '~/components/LegalDocument';
+import {metaT} from '~/lib/i18n';
 
 export const meta: Route.MetaFunction = () => {
   const {t} = useTranslation();

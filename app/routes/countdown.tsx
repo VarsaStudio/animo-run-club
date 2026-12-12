@@ -1,12 +1,11 @@
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import {data, redirect, useFetcher} from 'react-router';
 import type {Route} from './+types/countdown';
-import {LAUNCH_AT, isLocked} from '~/lib/launch';
+import {getLaunchAt, isLocked} from '~/lib/launch';
 import {subscribeToNewsletter} from '~/lib/newsletter.server';
-import aileron400 from '~/assets/fonts/aileron-400.woff2?url';
-import aileron700 from '~/assets/fonts/aileron-700.woff2?url';
+import {FONT} from '~/lib/fonts';
 
-const DROP_LABEL = '12.12.2026';
+const DROP_LABEL = '12.17.2026';
 
 export const meta: Route.MetaFunction = () => {
   const title = `Ánimo | Dropping ${DROP_LABEL}`;
@@ -27,21 +26,13 @@ export const meta: Route.MetaFunction = () => {
   ];
 };
 
-export const links: Route.LinksFunction = () =>
-  [aileron400, aileron700].map((href) => ({
-    rel: 'preload',
-    as: 'font',
-    type: 'font/woff2',
-    crossOrigin: 'anonymous',
-    href,
-  }));
-
-export function loader() {
-  if (!isLocked()) throw redirect('/');
+export function loader({context}: Route.LoaderArgs) {
+  const launchAt = getLaunchAt(context.env);
+  if (!isLocked(launchAt)) throw redirect('/');
   // The client counts down from the server's clock, so a phone with a wrong
   // clock can't reach zero before the site actually unlocks.
   return data(
-    {serverNow: Date.now()},
+    {serverNow: Date.now(), launchAt},
     {headers: {'Cache-Control': 'private, no-store'}},
   );
 }
@@ -59,7 +50,6 @@ export async function action({request, context}: Route.ActionArgs) {
   return data<ActionResponse>({error: result.error}, {status: result.status});
 }
 
-const FONT = 'Aileron, Arial, sans-serif';
 const EASE = 'cubic-bezier(.65,0,.35,1)';
 // The min() caps only kick in below 400px wide, where the row would overflow.
 const DIGIT_STYLE: CSSProperties = {
@@ -83,7 +73,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 type Phase = 0 | 1 | 2 | 3;
 
 export default function Countdown({loaderData}: Route.ComponentProps) {
-  const {serverNow} = loaderData;
+  const {serverNow, launchAt} = loaderData;
   const [now, setNow] = useState(serverNow);
   const [phase, setPhase] = useState<Phase>(0);
   const [half, setHalf] = useState(0);
@@ -96,12 +86,12 @@ export default function Countdown({loaderData}: Route.ComponentProps) {
       const current = Date.now() + clockOffset;
       setNow(current);
       // A second's grace so the server has unlocked by the time we ask.
-      if (current >= LAUNCH_AT + 1000) window.location.replace('/');
+      if (current >= launchAt + 1000) window.location.replace('/');
     };
     tick();
     const interval = setInterval(tick, 500);
     return () => clearInterval(interval);
-  }, [serverNow]);
+  }, [serverNow, launchAt]);
 
   useEffect(() => {
     const el = counterRef.current;
@@ -140,7 +130,7 @@ export default function Countdown({loaderData}: Route.ComponentProps) {
     };
   }, []);
 
-  let s = Math.max(0, Math.floor((LAUNCH_AT - now) / 1000));
+  let s = Math.max(0, Math.floor((launchAt - now) / 1000));
   const d = Math.floor(s / 86400);
   s %= 86400;
   const h = Math.floor(s / 3600);
@@ -173,21 +163,6 @@ export default function Countdown({loaderData}: Route.ComponentProps) {
         fontFamily: FONT,
       }}
     >
-      {/* Set as HTML: React escapes the quotes in style text when rendering on the server */}
-      <style
-        dangerouslySetInnerHTML={{
-          __html: [
-            [400, aileron400],
-            [700, aileron700],
-          ]
-            .map(
-              ([weight, url]) =>
-                `@font-face{font-family:"Aileron";font-weight:${weight};font-display:block;src:url(${url}) format("woff2");}`,
-            )
-            .join(''),
-        }}
-      />
-
       <header
         style={{
           display: 'flex',

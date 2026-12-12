@@ -10,5 +10,7 @@ declare global {
   interface Env {
     /** Lets the team see the site before launch via ?preview=<token>. */
     LAUNCH_PREVIEW_TOKEN?: string;
+    /** ISO time to unlock at instead of LAUNCH_AT, for testing locally. */
+    LAUNCH_AT_OVERRIDE?: string;
   }
 }

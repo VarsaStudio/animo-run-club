@@ -10,6 +10,7 @@ import {
 import {Trans, useTranslation} from 'react-i18next';
 import type {Route} from './+types/contact-us._index';
 import whatsappIcon from '~/assets/whatsapp.svg';
+import {metaT} from '~/lib/i18n';
 
 declare global {
   interface Window {
@@ -31,8 +32,8 @@ declare global {
   }
 }
 
-export const meta: Route.MetaFunction = () => {
-  return [{title: 'Contact Us | Ánimo Run Club'}];
+export const meta: Route.MetaFunction = ({location}) => {
+  return [{title: metaT(location)('contact.page_title')}];
 };
 
 export function loader({context}: Route.LoaderArgs) {
@@ -49,6 +50,21 @@ const VALID_SUBJECTS = [
 
 const MAX_LENGTHS = {name: 100, email: 254, subject: 100, body: 5000};
 
+/** Error codes the page shows through i18n (`contact.errors.<code>`). */
+type ContactError =
+  | 'verification_required'
+  | 'verification_failed'
+  | 'required_fields'
+  | 'invalid_email'
+  | 'invalid_subject'
+  | 'send_failed';
+
+type ContactResult = {success: boolean; error?: ContactError};
+
+function failure(error: ContactError): ContactResult {
+  return {success: false, error};
+}
+
 function sanitize(value: string, maxLength: number): string {
   // eslint-disable-next-line no-control-regex
   return value
@@ -64,7 +80,10 @@ function isValidEmail(email: string): boolean {
   );
 }
 
-export async function action({request, context}: Route.ActionArgs) {
+export async function action({
+  request,
+  context,
+}: Route.ActionArgs): Promise<ContactResult> {
   const formData = await request.formData();
 
   // Honeypot — bots fill this hidden field, real users leave it empty
@@ -76,7 +95,7 @@ export async function action({request, context}: Route.ActionArgs) {
   // Verify Turnstile token
   const turnstileToken = formData.get('cf-turnstile-response');
   if (!turnstileToken) {
-    return {success: false, error: 'Please complete the verification.'};
+    return failure('verification_required');
   }
 
   const turnstileRes = await fetch(
@@ -92,7 +111,7 @@ export async function action({request, context}: Route.ActionArgs) {
   );
   const turnstileData = await turnstileRes.json<{success: boolean}>();
   if (!turnstileData.success) {
-    return {success: false, error: 'Verification failed. Please try again.'};
+    return failure('verification_failed');
   }
 
   const firstName = sanitize(
@@ -118,15 +137,15 @@ export async function action({request, context}: Route.ActionArgs) {
 
   // Validate required fields
   if (!firstName || !lastName || !email || !subject || !body) {
-    return {success: false, error: 'All fields are required.'};
+    return failure('required_fields');
   }
 
   if (!isValidEmail(email)) {
-    return {success: false, error: 'Please enter a valid email address.'};
+    return failure('invalid_email');
   }
 
   if (!VALID_SUBJECTS.includes(subject)) {
-    return {success: false, error: 'Please select a valid subject.'};
+    return failure('invalid_subject');
   }
 
   try {
@@ -141,18 +160,12 @@ export async function action({request, context}: Route.ActionArgs) {
     });
 
     if (error) {
-      return {
-        success: false,
-        error: 'Failed to send your message. Please try again.',
-      };
+      return failure('send_failed');
     }
     return {success: true};
   } catch (err) {
     console.error('Contact form submission failed:', err);
-    return {
-      success: false,
-      error: 'Failed to send your message. Please try again.',
-    };
+    return failure('send_failed');
   }
 }
 
@@ -166,7 +179,7 @@ export default function ContactUsPage() {
   const turnstileRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const [verifyError, setVerifyError] = useState('');
+  const [verifyError, setVerifyError] = useState<ContactError | ''>('');
 
   const handleTurnstileSuccess = useCallback(
     (token: string) => {
@@ -192,7 +205,7 @@ export default function ContactUsPage() {
         execution: 'execute',
         callback: handleTurnstileSuccess,
         'error-callback': () => {
-          setVerifyError('Verification failed. Please try again.');
+          setVerifyError('verification_failed');
         },
       });
     }
@@ -301,7 +314,7 @@ export default function ContactUsPage() {
 
       {(actionData?.error || verifyError) && (
         <div className="bg-red-50 border border-red-200 text-red-800 text-sm px-6 py-4 mb-6">
-          {actionData?.error || verifyError}
+          {t(`contact.errors.${actionData?.error || verifyError}`)}
         </div>
       )}
 

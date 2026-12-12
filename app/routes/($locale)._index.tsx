@@ -2,6 +2,8 @@ import {Await, useLoaderData, Link} from 'react-router';
 import type {Route} from './+types/_index';
 import {Suspense, useState} from 'react';
 import {Image} from '@shopify/hydrogen';
+import {useTranslation} from 'react-i18next';
+import {metaT} from '~/lib/i18n';
 import type {
   FeaturedCollectionFragment,
   RecommendedProductsQuery,
@@ -13,17 +15,18 @@ import {
   getDropPopupState,
 } from '~/components/DropAnnouncementPopup';
 
-export const meta: Route.MetaFunction = () => {
+export const meta: Route.MetaFunction = ({location}) => {
+  const t = metaT(location);
   return [
-    {title: 'Ánimo | Home'},
-    {name: 'description', content: 'Built on community, spirit, and movement — performance apparel for every runner.'},
-    {property: 'og:title', content: 'Ánimo | Performance Apparel'},
-    {property: 'og:description', content: 'Built on community, spirit, and movement — performance apparel for every runner.'},
+    {title: t('meta.home_title')},
+    {name: 'description', content: t('meta.home_description')},
+    {property: 'og:title', content: t('meta.home_og_title')},
+    {property: 'og:description', content: t('meta.home_description')},
     {property: 'og:image', content: 'https://cdn.shopify.com/s/files/1/0670/7930/7470/files/2.png?v=1780311878'},
     {property: 'og:type', content: 'website'},
     {name: 'twitter:card', content: 'summary_large_image'},
-    {name: 'twitter:title', content: 'Ánimo | Performance Apparel'},
-    {name: 'twitter:description', content: 'Built on community, spirit, and movement — performance apparel for every runner.'},
+    {name: 'twitter:title', content: t('meta.home_og_title')},
+    {name: 'twitter:description', content: t('meta.home_description')},
     {name: 'twitter:image', content: 'https://cdn.shopify.com/s/files/1/0670/7930/7470/files/2.png?v=1780311878'},
   ];
 };
@@ -96,12 +99,13 @@ export default function Homepage() {
 const VIDEO_ID = '98152a68a970f7a76d6a2579baae14dc';
 
 function HeroSection() {
+  const {t} = useTranslation();
   return (
     <section className="hero" aria-hidden="true">
       <iframe
         src={`https://customer-b6g02vkp783khfb7.cloudflarestream.com/${VIDEO_ID}/iframe?autoplay=true&loop=true&muted=true&controls=false`}
         allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
-        title="Background video"
+        title={t('home.background_video')}
       />
       {/* Safari ignores pointer-events:none on cross-origin iframes. This
           transparent overlay sits in front of the iframe so Safari never
@@ -143,13 +147,14 @@ function RecommendedProducts({
 }: {
   products: Promise<RecommendedProductsQuery | null>;
 }) {
+  const {t} = useTranslation();
   return (
     <section
       className="recommended-products"
       aria-labelledby="recommended-products"
     >
-      <h2 id="recommended-products">Recommended Products</h2>
-      <Suspense fallback={<div>Loading...</div>}>
+      <h2 id="recommended-products">{t('home.recommended_products')}</h2>
+      <Suspense fallback={<div>{t('common.loading')}</div>}>
         <Await resolve={products}>
           {(response) => (
             <div className="recommended-products-grid">
@@ -207,6 +212,14 @@ const RECOMMENDED_PRODUCTS_QUERY = `#graphql
       altText
       width
       height
+    }
+    variants(first: 25) {
+      nodes {
+        availableForSale
+      }
+    }
+    preorderDate: metafield(namespace: "custom", key: "preorder_date") {
+      value
     }
   }
   query RecommendedProducts ($country: CountryCode, $language: LanguageCode)

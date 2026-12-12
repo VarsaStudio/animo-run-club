@@ -9,6 +9,7 @@ import {useTranslation} from 'react-i18next';
 import type {HeaderQuery, CartApiQueryFragment} from 'storefrontapi.generated';
 import {useAside} from '~/components/Aside';
 import {useLocalePrefix} from '~/lib/i18n';
+import {FONT} from '~/lib/fonts';
 
 interface HeaderProps {
   header: HeaderQuery;
@@ -58,7 +59,12 @@ export function Header({
         <SearchToggle />
       </div>
 
-      <NavLink prefetch="intent" to={`${localePrefix}/`} className="header-brand" end>
+      <NavLink
+        prefetch="intent"
+        to={`${localePrefix}/`}
+        className="header-brand"
+        end
+      >
         <svg
           viewBox="0 0 900 206.25"
           style={{height: '48px', width: 'auto'}}
@@ -70,7 +76,7 @@ export function Header({
             y="130"
             fill="currentColor"
             fontSize="82"
-            fontFamily="Arial, sans-serif"
+            fontFamily={FONT}
             fontWeight="bold"
             textAnchor="middle"
           >
@@ -140,7 +146,9 @@ export function HeaderMenu({
             ? new URL(item.url).pathname
             : item.url;
         if (pathname === '/' || pathname === '') return null;
-        const url = pathname.startsWith('/') ? `${localePrefix}${pathname}` : pathname;
+        const url = pathname.startsWith('/')
+          ? `${localePrefix}${pathname}`
+          : pathname;
         return (
           <NavLink
             className="header-menu-item"
@@ -214,7 +222,11 @@ function SearchToggle() {
 function AccountLink({isLoggedIn}: Pick<HeaderProps, 'isLoggedIn'>) {
   const localePrefix = useLocalePrefix();
   return (
-    <NavLink prefetch="intent" to={`${localePrefix}/account`} className="header-icon-btn">
+    <NavLink
+      prefetch="intent"
+      to={`${localePrefix}/account`}
+      className="header-icon-btn"
+    >
       <Suspense
         fallback={
           <svg
@@ -260,12 +272,13 @@ function AccountIcon() {
 
 function CartBadge({count}: {count: number}) {
   const {open} = useAside();
+  const {t} = useTranslation();
   const {publish, shop, cart, prevCart} = useAnalytics();
 
   return (
     <button
       className="header-icon-btn reset header-cart-btn"
-      aria-label={`Cart (${count} items)`}
+      aria-label={t('header.cart', {count})}
       onClick={(e) => {
         e.preventDefault();
         open('cart');

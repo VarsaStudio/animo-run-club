@@ -47,6 +47,9 @@ export const CART_QUERY_FRAGMENT = `#graphql
           title
           id
           vendor
+          preorderDate: metafield(namespace: "custom", key: "preorder_date") {
+            value
+          }
         }
         selectedOptions {
           name
@@ -102,6 +105,9 @@ export const CART_QUERY_FRAGMENT = `#graphql
           title
           id
           vendor
+          preorderDate: metafield(namespace: "custom", key: "preorder_date") {
+            value
+          }
         }
         selectedOptions {
           name
