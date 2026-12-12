@@ -103,10 +103,10 @@ function CartEmpty({
   return (
     <div hidden={hidden}>
       <br />
-      <p>{t('cart.empty')}</p>
+      <p>{t('cart.empty_message')}</p>
       <br />
       <Link to={`${localePrefix}/collections`} onClick={close} prefetch="viewport">
-        {t('cart.continue_shopping')}
+        {t('cart.continue_shopping')} →
       </Link>
     </div>
   );
