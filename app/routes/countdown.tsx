@@ -5,7 +5,7 @@ import {getLaunchAt, isLocked} from '~/lib/launch';
 import {subscribeToNewsletter} from '~/lib/newsletter.server';
 import {FONT} from '~/lib/fonts';
 
-const DROP_LABEL = '12.12.2026';
+const DROP_LABEL = '12.17.2026';
 
 export const meta: Route.MetaFunction = () => {
   const title = `Ánimo | Dropping ${DROP_LABEL}`;
@@ -26,22 +26,9 @@ export const meta: Route.MetaFunction = () => {
   ];
 };
 
-export const links: Route.LinksFunction = () =>
-  [aileron400, aileron700].map((href) => ({
-    rel: 'preload',
-    as: 'font',
-    type: 'font/woff2',
-    crossOrigin: 'anonymous',
-    href,
-  }));
-
 export function loader({context}: Route.LoaderArgs) {
   const launchAt = getLaunchAt(context.env);
   if (!isLocked(launchAt)) throw redirect('/');
-=======
-export function loader() {
-  if (!isLocked()) throw redirect('/');
->>>>>>> 85414aa (adding some working files to our code base)
   // The client counts down from the server's clock, so a phone with a wrong
   // clock can't reach zero before the site actually unlocks.
   return data(

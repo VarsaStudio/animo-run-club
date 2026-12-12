@@ -570,7 +570,7 @@
     "gift_card_code": "Código de tarjeta de regalo",
     "apply_gift_card": "Aplicar código de tarjeta de regalo",
     "remove_gift_card": "Eliminar la tarjeta de regalo que termina en {{lastCharacters}}",
-    "checkout": "Continuar al pago →"
+    "checkout": "Continuar al pago"
   },
   "search": {
     "title": "Buscar",

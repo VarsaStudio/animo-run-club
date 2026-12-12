@@ -565,7 +565,7 @@
     "gift_card_code": "Gift card code",
     "apply_gift_card": "Apply gift card code",
     "remove_gift_card": "Remove gift card ending in {{lastCharacters}}",
-    "checkout": "Continue to Checkout →"
+    "checkout": "Continue to Checkout"
   },
   "search": {
     "title": "Search",
