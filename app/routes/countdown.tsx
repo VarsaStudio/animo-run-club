@@ -1,14 +1,13 @@
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import {data, redirect, useFetcher} from 'react-router';
 import type {Route} from './+types/countdown';
-import {getLaunchAt, isLocked} from '~/lib/launch';
+import {LAUNCH_AT, formatLaunchDate, getLaunchAt, isLocked} from '~/lib/launch';
 import {subscribeToNewsletter} from '~/lib/newsletter.server';
 import {FONT} from '~/lib/fonts';
 
-const DROP_LABEL = '12.17.2026';
-
-export const meta: Route.MetaFunction = () => {
-  const title = `Ánimo | Dropping ${DROP_LABEL}`;
+export const meta: Route.MetaFunction = ({loaderData}) => {
+  const dropDate = formatLaunchDate(loaderData?.launchAt ?? LAUNCH_AT);
+  const title = `Ánimo | Dropping ${dropDate}`;
   const description = 'Something new is dropping. Sign up for early access.';
   const image =
     'https://cdn.shopify.com/s/files/1/0670/7930/7470/files/2.png?v=1780311878';
@@ -216,7 +215,7 @@ export default function Countdown({loaderData}: Route.ComponentProps) {
             transition: `opacity 1000ms ease, transform 1000ms cubic-bezier(.16,1,.3,1)`,
           }}
         >
-          Dropping {DROP_LABEL}
+          Dropping {formatLaunchDate(launchAt)}
         </h1>
 
         <div
