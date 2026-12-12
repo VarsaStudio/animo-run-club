@@ -1,8 +1,8 @@
 /**
- * The drop goes live at midnight New York time on 12 Dec 2026. Until then
+ * The drop goes live at 11:59 PM New York time on 17 Dec 2026. Until then
  * every page redirects to the countdown (see launch.server.ts).
  */
-export const LAUNCH_AT = Date.parse('2026-12-12T00:00:00-05:00');
+export const LAUNCH_AT = Date.parse('2026-12-17T23:59:00-05:00');
 
 /** The only page visitors can open while the site is locked. */
 export const COUNTDOWN_PATH = '/countdown';
