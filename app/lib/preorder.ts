@@ -1,8 +1,6 @@
 import type {TFunction} from 'i18next';
 import {useTranslation} from 'react-i18next';
-import i18n from '~/i18n/config';
-
-export const PREORDER_ATTRIBUTE_KEY = 'Pre-order';
+import i18n, {supportedLanguages} from '~/i18n/config';
 
 type VariantStock = {
   availableForSale: boolean;
@@ -73,10 +71,19 @@ export function usePreorderText(dateValue?: string | null): string {
   return getPreorderText(t, current.language, dateValue);
 }
 
-/**
- * The pickup text in English, for the cart line attribute: Shopify's checkout,
- * emails and orders are English only.
- */
-export function getPreorderAttributeValue(dateValue?: string | null): string {
-  return getPreorderText(i18n.getFixedT('en'), 'en', dateValue);
+export function usePreorderAttribute(dateValue?: string | null): {
+  key: string;
+  value: string;
+} {
+  const {t, i18n: current} = useTranslation();
+  return {
+    key: t('product.pre_order_attribute'),
+    value: getPreorderText(t, current.language, dateValue),
+  };
+}
+
+export function isPreorderAttributeKey(key: string): boolean {
+  return supportedLanguages.some(
+    (language) => i18n.getFixedT(language)('product.pre_order_attribute') === key,
+  );
 }

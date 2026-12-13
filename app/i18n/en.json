@@ -248,6 +248,7 @@
     "add_to_bag": "Add to Shopping Bag",
     "sold_out": "Sold Out",
     "pre_order": "Pre-order",
+    "pre_order_attribute": "Pre-order",
     "ready_for_pickup_from": "Ready for pickup from {{date}}",
     "ready_for_pickup_soon": "Ready for pickup soon",
     "tax_note": "Tax included. Free shipping on orders over $150.",
