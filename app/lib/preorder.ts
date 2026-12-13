@@ -71,19 +71,82 @@ export function usePreorderText(dateValue?: string | null): string {
   return getPreorderText(t, current.language, dateValue);
 }
 
-export function usePreorderAttribute(dateValue?: string | null): {
-  key: string;
-  value: string;
-} {
-  const {t, i18n: current} = useTranslation();
+type CartAttribute = {key: string; value: string};
+
+export function getPreorderAttribute(
+  language: string,
+  dateValue?: string | null,
+): CartAttribute {
+  const t = i18n.getFixedT(language);
   return {
     key: t('product.pre_order_attribute'),
-    value: getPreorderText(t, current.language, dateValue),
+    value: getPreorderText(t, language, dateValue),
   };
+}
+
+/** The pre-order cart attribute in the current UI language. */
+export function usePreorderAttribute(dateValue?: string | null): CartAttribute {
+  const {i18n: current} = useTranslation();
+  return getPreorderAttribute(current.language, dateValue);
 }
 
 export function isPreorderAttributeKey(key: string): boolean {
   return supportedLanguages.some(
     (language) => i18n.getFixedT(language)('product.pre_order_attribute') === key,
   );
+}
+
+type PreorderCartLine = {
+  id: string;
+  quantity: number;
+  attributes: {key: string; value?: string | null}[];
+  merchandise: {
+    id: string;
+    product: {preorderDate?: {value: string} | null};
+  };
+};
+
+/** Rewrites pre-order attributes in `language` with the current preorder_date,
+ * merging lines of the same variant that end up identical. */
+export function getPreorderLineChanges(
+  lines: PreorderCartLine[],
+  language: string,
+) {
+  const kept = new Map<
+    string,
+    {id: string; quantity: number; attributes: CartAttribute[]; changed: boolean}
+  >();
+  const removals: string[] = [];
+
+  for (const line of lines) {
+    if (!line.attributes.some(({key}) => isPreorderAttributeKey(key))) continue;
+    const current = line.attributes.map(({key, value}) => ({
+      key,
+      value: value ?? '',
+    }));
+    const attributes = [
+      ...current.filter(({key}) => !isPreorderAttributeKey(key)),
+      getPreorderAttribute(language, line.merchandise.product.preorderDate?.value),
+    ];
+    const signature = JSON.stringify([line.merchandise.id, attributes]);
+    const match = kept.get(signature);
+    if (match) {
+      match.quantity += line.quantity;
+      match.changed = true;
+      removals.push(line.id);
+      continue;
+    }
+    kept.set(signature, {
+      id: line.id,
+      quantity: line.quantity,
+      attributes,
+      changed: JSON.stringify(current) !== JSON.stringify(attributes),
+    });
+  }
+
+  const updates = [...kept.values()]
+    .filter(({changed}) => changed)
+    .map(({id, quantity, attributes}) => ({id, quantity, attributes}));
+
+  return {updates, removals};
 }

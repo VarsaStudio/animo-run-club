@@ -51,6 +51,7 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
 
 function CartCheckoutActions({checkoutUrl}: {checkoutUrl?: string}) {
   const {t} = useTranslation();
+  const cartRoute = useCartRoute();
   const label = (
     <>
       <span>{t('cart.checkout')}</span>
@@ -62,10 +63,16 @@ function CartCheckoutActions({checkoutUrl}: {checkoutUrl?: string}) {
 
   // Render the button straight away; it becomes a link once Shopify returns
   // the checkout URL, so it doesn't pop in after the optimistic cart lines.
+  // It goes through /cart/checkout, which puts the pre-order attributes in the
+  // current language before redirecting to Shopify's checkout.
   return (
     <div className="cart-checkout">
       {checkoutUrl ? (
-        <a href={checkoutUrl} target="_self" className="cart-checkout-button">
+        <a
+          href={`${cartRoute}/checkout`}
+          target="_self"
+          className="cart-checkout-button"
+        >
           {label}
         </a>
       ) : (
