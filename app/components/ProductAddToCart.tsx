@@ -3,6 +3,7 @@ import type {ProductFragment} from 'storefrontapi.generated';
 import {AddToCartButton} from '~/components/AddToCartButton';
 import {useAside} from '~/components/Aside';
 import {isPreorderVariant, usePreorderAttribute} from '~/lib/preorder';
+import {getLowStockCount} from '~/lib/stock';
 
 export function ProductAddToCart({
   selectedVariant,
@@ -18,9 +19,17 @@ export function ProductAddToCart({
   const isPreorder = isPreorderVariant(selectedVariant, preorderDate);
   // In the page's language; its value is also the pickup text shown below
   const preorderAttribute = usePreorderAttribute(preorderDate);
+  const lowStockCount = getLowStockCount(selectedVariant);
 
   return (
     <>
+      {lowStockCount !== null && (
+        <div className="text-sm font-medium text-red-600 mb-3">
+          {t(isPreorder ? 'product.low_stock_preorder' : 'product.low_stock', {
+            count: lowStockCount,
+          })}
+        </div>
+      )}
       <AddToCartButton
         className={`w-full py-4 bg-black text-white text-xs tracking-[0.2em] uppercase font-medium hover:bg-black/80 transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${className}`}
         disabled={!selectedVariant || !selectedVariant.availableForSale}
