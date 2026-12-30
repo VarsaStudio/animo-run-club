@@ -6,7 +6,7 @@ import {Link} from 'react-router';
 import {useTranslation} from 'react-i18next';
 import {ProductPrice} from './ProductPrice';
 import {useAside} from './Aside';
-import {PREORDER_ATTRIBUTE_KEY, usePreorderText} from '~/lib/preorder';
+import {isPreorderAttributeKey, usePreorderText} from '~/lib/preorder';
 import {useCartRoute} from '~/lib/i18n';
 import type {
   CartApiQueryFragment,
@@ -41,7 +41,7 @@ export function CartLineItem({
   const preorderText = usePreorderText(product.preorderDate?.value);
   const isPreorder =
     !line.isOptimistic &&
-    line.attributes?.some(({key}) => key === PREORDER_ATTRIBUTE_KEY);
+    line.attributes?.some(({key}) => isPreorderAttributeKey(key));
 
   return (
     <li key={id} className="cart-line">
