@@ -1,6 +1,6 @@
 import {Await, useLoaderData, Link} from 'react-router';
 import type {Route} from './+types/_index';
-import {Suspense, useState} from 'react';
+import {Suspense} from 'react';
 import {Image} from '@shopify/hydrogen';
 import {useTranslation} from 'react-i18next';
 import {metaT} from '~/lib/i18n';
@@ -10,10 +10,6 @@ import type {
 } from 'storefrontapi.generated';
 import {ProductItem} from '~/components/ProductItem';
 import {MockShopNotice} from '~/components/MockShopNotice';
-import {
-  DropAnnouncementPopup,
-  getDropPopupState,
-} from '~/components/DropAnnouncementPopup';
 
 export const meta: Route.MetaFunction = ({location}) => {
   const t = metaT(location);
@@ -38,9 +34,7 @@ export async function loader(args: Route.LoaderArgs) {
   // Await the critical data required to render initial state of the page
   const criticalData = await loadCriticalData(args);
 
-  const popupState = getDropPopupState(args.request);
-
-  return {...deferredData, ...criticalData, ...popupState};
+  return {...deferredData, ...criticalData};
 }
 
 /**
@@ -80,7 +74,6 @@ function loadDeferredData({context}: Route.LoaderArgs) {
 
 export default function Homepage() {
   const data = useLoaderData<typeof loader>();
-  const [popupOpen, setPopupOpen] = useState(data.showDropPopup);
 
   return (
     <div className="home">
@@ -88,15 +81,11 @@ export default function Homepage() {
       <HeroSection />
       {/* <FeaturedCollection collection={data.featuredCollection} /> */}
       <RecommendedProducts products={data.recommendedProducts} />
-      <DropAnnouncementPopup
-        open={popupOpen}
-        onClose={() => setPopupOpen(false)}
-      />
     </div>
   );
 }
 
-const VIDEO_ID = '98152a68a970f7a76d6a2579baae14dc';
+const VIDEO_ID = '47de5211836deb5aa57eb851a45ffaf5';
 
 function HeroSection() {
   const {t} = useTranslation();
